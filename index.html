@@ -11,7 +11,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:proportional-nums;overflow-x:clip}
-.w{max-width:1200px;margin:auto;padding-inline:max(16px,4vw)}
+.w{max-width:1200px;margin:auto;padding-left:max(16px,4vw,calc(env(safe-area-inset-left,0px) + 10px));padding-right:max(16px,4vw,calc(env(safe-area-inset-right,0px) + 10px))}
 h1,h2,h3,p{margin:0}h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:700;letter-spacing:-.02em}h3{font-size:16px;font-weight:600}
 .mut{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}
 button,input,select{font:inherit;color:inherit}
@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
