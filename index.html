@@ -108,6 +108,8 @@ footer{padding:44px 0 34px;text-align:center}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}.hd button{flex:none}
 
 
+/* tema */
+.tm{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--edge);margin:18px 0 2px}.tm button{min-height:38px;padding:0 14px;border-radius:10px;background:none;font-size:15px;color:var(--mut)}.tm [aria-pressed=true]{background:var(--blue);color:#fff}
 /* ===== Quota 2.1 ===== */
 .tr{display:flex;align-items:center;gap:12px;text-align:right}
 .eye{flex:none;width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffffff24;color:#fff}.eye svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.eye .c{display:none}.eye[aria-pressed=true] .o{display:none}.eye[aria-pressed=true] .c{display:inline}
@@ -185,7 +187,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.2.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.3.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -245,6 +247,10 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 let HIDE=false;try{HIDE=localStorage.getItem('quota-nascondi')=='1'}catch{}
 const hide=()=>{document.body.classList.toggle('hide',HIDE);document.querySelectorAll('.eye').forEach(b=>{b.setAttribute('aria-pressed',HIDE);b.setAttribute('aria-label',HIDE?'Mostra le cifre':'Nascondi le cifre')})};
 document.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{HIDE=!HIDE;try{localStorage.setItem('quota-nascondi',HIDE?'1':'0')}catch{}hide()});hide();
+/* aspetto: automatico segue l'iPhone, oppure giorno o notte fissi */
+let TM='auto';try{TM=localStorage.getItem('zecca-tema')||'auto'}catch{}
+const tema=()=>{if(TM=='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=TM;document.querySelectorAll('.tm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==TM));try{chart();future()}catch{}};
+document.querySelectorAll('.tm button').forEach(b=>b.onclick=()=>{TM=b.dataset.m;try{localStorage.setItem('zecca-tema',TM)}catch{}tema()});
 let LIVE=null;const ON='https://api.onvista.de/api/v1/instruments/FUND/156424987/snapshot';
 async function live(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(ON,{signal:c.signal,cache:'no-store'});if(!r.ok)return;const s=await r.json(),ql=Array.isArray(s?.quoteList?.list)?s.quoteList.list:[];
  const q=['LS Exchange','Lang & Schwarz','Xetra'].map(n=>ql.find(x=>x?.market?.name===n&&x.isoCurrency==='EUR'&&+x.last>0)).find(Boolean);if(!q)return;
@@ -444,7 +450,7 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
  db.collection('storico').onSnapshot(s=>{H=s.docs.flatMap(x=>{const o=x.data();return(o.d||[]).map((d,i)=>[String(d),+o.p[i]])}).filter(k=>gd.test(k[0])&&k[1]>0);draw()},()=>{});
  db.collection('prezzi').onSnapshot(s=>{const hh=/^\d\d:\d\d$/;R=s.docs.map(x=>{const o=x.data();return{d:x.id,p:+o.p,f:String(o.f||''),h:hh.test(o.h)?o.h:'',a:Array.isArray(o.a)?[...o.a]:null,i:(Array.isArray(o.i)?o.i:[]).map(k=>({h:String(k.h),p:+k.p})).filter(k=>hh.test(k.h)&&k.p>0).sort((a,b)=>a.h<b.h?-1:1)}}).filter(r=>gd.test(r.d)&&r.p>0);if(R.length||!s.metadata?.fromCache)okR=1;draw()},bad)})();
 
-live();setInterval(()=>{if(!document.hidden)live()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
+tema();live();setInterval(()=>{if(!document.hidden)live()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
 $('bk').onclick=async()=>{let d;try{d=localStorage.getItem('quota-dati')}catch{}if(!d||d=='{}'){toast('Nessun dato da copiare su questo dispositivo');return}
  const f=new File([JSON.stringify(JSON.parse(d),null,1)],'quota-dati-'+iso(new Date())+'.json',{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
