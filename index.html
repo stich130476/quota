@@ -108,6 +108,10 @@ footer{padding:44px 0 34px;text-align:center}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}.hd button{flex:none}
 
 
+/* PC */
+.sec>.mut{max-width:72ch}
+@media(min-width:900px){#how{grid-template-columns:repeat(3,1fr);column-gap:28px}#how div{grid-template-columns:1fr!important;border-top:0;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--edge)}#how .ic{grid-row:auto;margin-bottom:6px}#how div{align-content:start}
+.rings{max-width:860px;margin-inline:auto}}
 /* tema */
 .tm{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--edge);margin:18px 0 2px}.tm button{min-height:38px;padding:0 14px;border-radius:10px;background:none;font-size:15px;color:var(--mut)}.tm [aria-pressed=true]{background:var(--blue);color:#fff}
 /* ===== Quota 2.1 ===== */
@@ -187,7 +191,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.4.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.4.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -294,7 +298,7 @@ function draw(){
  $('al').hidden=!sig.length;$('al').textContent=sig.join('. ')+'.';
  $('sig').innerHTML=[['Rispetto al massimo registrato',L.p/max.p-1,`Massimo ${E(max.p)} il ${sh(max.d)}. L'avviso scatta sotto ${E(th)}.`],['Rispetto alla tua media',L.p/avg-1,`Media ${E(avg)}. L'avviso scatta sotto questa cifra.`],['Rispetto all\'ultimo acquisto',L.p/la.p-1,`${E(la.p)} il ${sh(la.d)}.`]].map((r,j)=>`<div class="sig">${ic(['peak','avg','last'][j],['acc','gold','vio'][j])}<span>${r[0]}</span><b>${P(r[1])}</b><span class="mut">${r[2]}</span></div>`).join('');
  let n=new Date();n=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>4?1:0),2);if(n.getDay()==6)n.setDate(4);if(n.getDay()==0)n.setDate(3);
- $('pos').innerHTML=[['Quote possedute',nf(6).format(q)],['Prezzo medio, sotto cui saresti in perdita',E(avg)],['Acquisti fatti',A.length],['Prossimo versamento previsto',n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})],['Bollo stimato in un anno',E(v*.002)]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ $('pos').innerHTML=[['Quote possedute',nf(6).format(q)],['Prezzo medio, sotto cui saresti in perdita',E(avg)],['Acquisti fatti',A.length],['Prossimo versamento previsto',n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})],['Bollo stimato in un anno',E(v*.002)],['Investi da',(()=>{const m=Math.max(0,Math.round((Date.now()-dt(A[0].d))/D/30.44));return m<1?'meno di un mese':m<12?m+(m>1?' mesi':' mese'):Math.floor(m/12)+(m>=24?' anni':' anno')+(m%12?' e '+m%12+(m%12>1?' mesi':' mese'):'')})()+' · dal '+fd(A[0].d)]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
  $('how').innerHTML=[['Dividendi','Reinvestiti in automatico dentro il fondo: non ti arriva nulla, ma il prezzo della quota cresce. Nessuna data da segnare.'],['Costo del fondo','0,14% l\'anno, già tolto dal prezzo: circa '+E(v*.0014)+' l\'anno oggi.'],['Tasse','Il 26% sul guadagno solo quando vendi. Più il bollo dello 0,2% l\'anno, circa '+E(v*.002)+'.']].map((r,j)=>`<div style="display:block">${ic(['div','fee','tax'][j],['teal','vio','gold'][j])}<dt style="color:var(--ink);font-weight:600">${r[0]}</dt><dd style="text-align:left;font-weight:400;max-width:none;color:var(--mut);margin-top:4px">${r[1]}</dd></div>`).join('');
  const rs=A.map(a=>a.q*L.p/a.s-1),mx=Math.max(...rs.map(Math.abs),.01);
  const rows=A.map((a,i)=>({a,r:rs[i]})).reverse();$('all').hidden=rows.length<9;$('all').textContent=more?'Mostra solo gli ultimi':'Mostra tutti i '+rows.length+' acquisti';
