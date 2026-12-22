@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.3</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.4</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -459,7 +459,12 @@ async function live(){try{const c=new AbortController();setTimeout(()=>c.abort()
  const t=new Date(q.datetimeLast);if(isNaN(t)||Date.now()-t>5*864e5)return;const p=+q.last;if(T&&Math.abs(p/T.L.p-1)>.15)return;
  LIVE={p,d:iso(t),h:String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0'),m:q.market.name=='Xetra'?'Xetra':'LS Exchange'};
  try{let k=JSON.parse(localStorage.getItem('quota-live')||'null');if(!k||k.d!=LIVE.d)k={d:LIVE.d,i:[]};if(!k.i.some(x=>x.h==LIVE.h))k.i.push({h:LIVE.h,p:LIVE.p});k.i.sort((a,b)=>a.h<b.h?-1:1);k.i=k.i.slice(-300);localStorage.setItem('quota-live',JSON.stringify(k))}catch{}
- draw()}catch{}}
+ draw();saveLive()}catch{}}
+/* salva nel deposito il prezzo della giornata (così widget e controllo serale lo trovano anche se le fonti web sono in ritardo) */
+function saveLive(){try{if(!db||!LIVE||LIVE.d!=iso(new Date()))return;const o=R.find(r=>r.d==LIVE.d);if(o&&(o.f=='manuale'||(o.h&&o.h>=LIVE.h)))return;
+ const k='zecca-salvato',last=+localStorage.getItem(k)||0;if(Date.now()-last<20*6e4&&o)return;localStorage.setItem(k,Date.now());
+ const i=[...(o?.i||[]).filter(x=>x.h!=LIVE.h),{h:LIVE.h,p:LIVE.p}].sort((a,b)=>a.h<b.h?-1:1).slice(-60);
+ db.doc('prezzi/'+LIVE.d).set({p:LIVE.p,f:'LS Exchange',h:LIVE.h,i,...(o?.a?{a:o.a}:{})}).catch(()=>{})}catch{}}
 let more=false,db=null,A=[],R=[],H=[],rng=6,okA=0,okR=0,view=0,edit=null,pts=[],T;
 
 function calc(){

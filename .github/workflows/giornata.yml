@@ -1,7 +1,7 @@
 name: Zecca - prezzo ogni ora
 on:
   schedule:
-    - cron: '7 6-21 * * 1-5'
+    - cron: '13,43 6-21 * * 1-5'
   workflow_dispatch:
 permissions:
   contents: write
