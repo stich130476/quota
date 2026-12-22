@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>
 /* nerazzurro: campo blu pieno in alto, nero e bianco sotto */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0f);--ink:light-dark(#0c0e13,#f3f5f9);--mut:light-dark(#59606d,#a0a8b6);--line:light-dark(#e2e5eb,#262a33);--soft:light-dark(#f1f4f9,#15181f);--blue:#0b46c8;--acc:light-dark(#0b46c8,#7ea6ff);--up:light-dark(#08735a,#5fdcb4);--dn:light-dark(#b3261e,#ff9a8f)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0f);--ink:light-dark(#0c0e13,#f3f5f9);--mut:light-dark(#59606d,#a0a8b6);--line:light-dark(#e2e5eb,#262a33);--soft:light-dark(#f1f4f9,#15181f);--blue:#0b46c8;--acc:light-dark(#0b46c8,#7ea6ff);--up:light-dark(#0a7d5c,#3ee0a6);--dn:light-dark(#c0392b,#ff8577);--gold:light-dark(#9a6700,#f7c948);--vio:light-dark(#6d4bd8,#b49cff);--teal:light-dark(#0f766e,#4fd1c5);--card:light-dark(#f4f6fb,#12151c);--edge:light-dark(#e3e7ef,#222734);--glow:light-dark(#0b46c814,#7ea6ff14)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
@@ -106,6 +106,50 @@ footer{padding:44px 0 34px;text-align:center}
 .mo{align-items:center}#rx{margin-top:18px}#all{width:100%;margin-top:12px}
 .rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}.rings svg{width:100%;max-width:150px;display:block;margin:0 auto 8px}.rings b{display:block;line-height:1.25}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}.hd button{flex:none}
+
+/* ===== Quota 2.0 ===== */
+.sec>h2::before{content:"";display:block;width:34px;height:4px;border-radius:2px;margin-bottom:12px;background:linear-gradient(90deg,var(--acc),var(--vio))}
+[data-t=record] .sec>h2::before{background:linear-gradient(90deg,var(--gold),#ff9f43)}[data-t=futuro] .sec>h2::before{background:linear-gradient(90deg,var(--vio),var(--teal))}[data-t=acquisti] .sec>h2::before{background:linear-gradient(90deg,var(--teal),var(--acc))}
+/* variazione: pillola colorata */
+#dl{display:inline-flex;align-items:center;gap:7px;padding:3px 12px 3px 9px;border-radius:999px;background:#ffffff1f;margin:2px 0 8px;font-size:15px}#dl:empty{display:none}
+#dl::before{content:"";width:0;height:0;border-inline:5px solid transparent}#dl[data-s=up]{background:#3ee0a62e}#dl[data-s=up]::before{border-bottom:8px solid #7bf2c6}#dl[data-s=dn]{background:#ff857733}#dl[data-s=dn]::before{border-top:8px solid #ffb3a8}
+/* in diretta: puntino che pulsa */
+#nowd.lv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5ff0b5;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 #5ff0b5aa;animation:pu 2s infinite}
+#nowd.cz::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ffffff70;margin-right:8px;vertical-align:1px}
+@keyframes pu{70%{box-shadow:0 0 0 7px #5ff0b500}100%{box-shadow:0 0 0 0 #5ff0b500}}
+.act button:first-child{box-shadow:0 6px 18px #00103a40}
+/* se vendessi: barra e totale */
+.sell{background:radial-gradient(80% 60% at 100% 0,#0b46c833,#0000),#07080b}
+.sell dl .tot{background:linear-gradient(120deg,#0b46c8,#2f5fe0 55%,#5b3fd6);box-shadow:0 10px 30px #0b46c855}
+.mx{height:16px}.mx i{box-shadow:inset 0 1px 0 #ffffff40}
+/* momento favorevole */
+.tk{background:linear-gradient(90deg,light-dark(#0c8f70,#3ee0a6),light-dark(#3d74f0,#6d9bff) 50%,light-dark(#d0453a,#ff8577))!important}
+.pin{border-color:var(--acc)}
+.sig{grid-template-columns:40px 1fr auto;align-items:center}.sig .mut{grid-column:2/-1}.sig .ic{grid-row:span 2;align-self:start;margin-top:2px}
+.ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k)}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+#al{background:linear-gradient(120deg,light-dark(#fff4d6,#2a2210),light-dark(#ffe9b3,#3a2c0c));color:light-dark(#5c4100,#ffe3a1);border:1px solid light-dark(#f0d38a,#6b5317);display:flex;gap:12px;align-items:flex-start}#al::before{content:"★";flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--gold);color:light-dark(#fff,#2a2210);font-size:15px}
+/* acquisti */
+.row{grid-template-columns:52px minmax(0,1fr) 74px;padding:12px 0}
+.dc{width:46px;height:50px;border-radius:12px;background:var(--card);border:1px solid var(--edge);display:grid;place-content:center;text-align:center;line-height:1.05}.dc b{font-size:19px}.dc small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.row .bar i{background:var(--up)}.row .bar i.n{background:var(--dn)}
+.row>:last-child{font-size:15px}
+#how div{display:grid!important;grid-template-columns:40px 1fr;gap:2px 14px;padding:14px 0}#how .ic{grid-row:span 2}
+#pos div{align-items:center}
+/* record */
+.rec{border:1px solid var(--edge);background:var(--card);position:relative;overflow:hidden}
+.rec.b{background:linear-gradient(135deg,#0a7d5c,#0b46c8);border:0;box-shadow:0 12px 30px #0a7d5c40}.rec.b .mut{color:#d6f5ea}
+.rec:not(.b){box-shadow:inset 0 4px 0 var(--dn)}
+.rec h3{display:flex;align-items:center;gap:8px}.rec h3::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.8}
+.yc{background:radial-gradient(70% 60% at 100% 0,#5b3fd655,#0000),repeating-linear-gradient(90deg,#0b46c8 0 48px,#0a40b8 48px 96px);box-shadow:0 14px 34px #0b46c840}
+.ym i{background:linear-gradient(#fff,#dfe8ff)}.ym i.c{background:linear-gradient(#ffe08a,#f7c948);box-shadow:0 0 18px #f7c94888}
+/* futuro */
+.tool{background:var(--card);border:1px solid var(--edge)}
+.sc{grid-template-columns:auto 1fr auto;align-items:center}.sc::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--k,var(--acc));margin-right:10px;grid-row:span 2;align-self:start;margin-top:8px}.sc .mut{grid-column:2/-1}
+#go .bar i{background:linear-gradient(90deg,var(--acc),var(--vio))}
+/* barra delle schede e piede */
+#bar a[aria-current]{background:linear-gradient(135deg,#0b46c8,#3b5ee8);box-shadow:0 4px 14px #0b46c866}
+footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--card);border:1px solid var(--edge);color:var(--ink);font-weight:600}
+#bk,#cn{background:var(--card);border:1px solid var(--edge)}
 </style>
 <div data-t="oggi"><section class="sec"><h2>È un momento favorevole?</h2><p class="mut">Confronti sui prezzi, non consigli: anche un prezzo basso può scendere ancora.</p><p id="al" hidden></p><div class="g2 mo"><div id="th"></div><div id="sig"></div></div></section>
 </div>
@@ -121,7 +165,7 @@ footer{padding:44px 0 34px;text-align:center}
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione 1.7.1. Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.0.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -155,6 +199,11 @@ const cl=x=>x>=0?'up':'dn';
 function due(){const n=new Date(),p=new Date(n.getFullYear(),n.getMonth(),2),w=p.getDay();if(w==6)p.setDate(4);if(w==0)p.setDate(3);
  const pi=iso(p),ok=A.some(a=>a.d>=pi&&a.d.slice(0,7)==pi.slice(0,7)),t=iso(n),late=t>pi||(t==pi&&n.getHours()>=15),m=n.toLocaleDateString('it-IT',{month:'long'});
  $('due').hidden=ok||!late;$('due').textContent=`Manca l'acquisto di ${m}: inseriscilo appena lo vedi su Trade Republic.`;$('bA').classList.toggle('pri',!ok&&late)}
+const IC={peak:'<path d="M4 18l6-8 4 4 6-8"/><path d="M15 6h5v5"/>',avg:'<path d="M4 12h16"/><path d="M7 8l-3 4 3 4M17 8l3 4-3 4"/>',last:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',div:'<path d="M12 4v16M16 8c-1-2-7-2-8 1s7 3 7 6-6 3-8 1"/>',fee:'<circle cx="12" cy="12" r="8"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/>',tax:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>'};
+const ic=(n,k)=>`<i class="ic" style="--k:var(--${k})"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg></i>`;
+const setDl=t=>{const e=$('dl');e.textContent=t;e.dataset.s=/[−-]\d/.test(t)&&!/\+/.test(t)?'dn':/\+/.test(t)?'up':''};
+/* Borsa LS Exchange: lun-ven 7:30-23:00 */
+const open=()=>{const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();return d>0&&d<6&&m>=450&&m<1380};
 let LIVE=null;const ON='https://api.onvista.de/api/v1/instruments/FUND/156424987/snapshot';
 async function live(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(ON,{signal:c.signal,cache:'no-store'});if(!r.ok)return;const s=await r.json(),ql=Array.isArray(s?.quoteList?.list)?s.quoteList.list:[];
  const q=['LS Exchange','Lang & Schwarz','Xetra'].map(n=>ql.find(x=>x?.market?.name===n&&x.isoCurrency==='EUR'&&+x.last>0)).find(Boolean);if(!q)return;
@@ -177,10 +226,10 @@ function draw(){
  calc();const{L,q,c,v,g,tx,avg,net,max}=T;
  big(L.p);
  const old=Math.round((dt(iso(new Date()))-L.t)/D);
- const lr=R.find(x=>x.d==L.d),lh=lr?.h,lv=LIVE&&LIVE.d==L.d;$('nowd').textContent=T.nd=lv?'In diretta, '+LIVE.m+' alle '+LIVE.h+(LIVE.d==iso(new Date())?'':' del '+fd(L.d)):(lr?.f=='manuale'?'Prezzo inserito da te il ':lr?'Prezzo di Borsa del ':'Prezzo del ')+fd(L.d)+(lh?' alle '+lh:'')+(old>4?'. È di '+old+' giorni fa: aggiornalo':'');
+ const lr=R.find(x=>x.d==L.d),lh=lr?.h,lv=LIVE&&LIVE.d==L.d;const fr=lv&&open()&&LIVE.d==iso(new Date())&&(Date.now()-dt(LIVE.d)-(+LIVE.h.slice(0,2)*60+ +LIVE.h.slice(3))*6e4)<25*6e4;T.lv=fr;T.cz=lv&&!fr;$('nowd').textContent=T.nd=lv?(fr?'In diretta · '+LIVE.m+' alle '+LIVE.h:'Ultimo prezzo '+LIVE.m+' alle '+LIVE.h+(LIVE.d==iso(new Date())?'':' del '+sh(L.d))+(open()?'':' · Borsa chiusa')):(lr?.f=='manuale'?'Prezzo inserito da te il ':lr?'Prezzo di Borsa del ':'Prezzo del ')+fd(L.d)+(lh?' alle '+lh:'')+(old>4?'. È di '+old+' giorni fa: aggiornalo':'');
  due();$('net').textContent=E(net);$('netg').innerHTML=`<b class="${cl(net-c)}">${S(net-c)}</b> rispetto a quanto hai versato`;
  $('mp').textContent=E(L.p);$('mn').textContent='netto '+E(net);
- $('mix').innerHTML=g>0?(()=>{const M=[['Versato',c,'#fff'],['Guadagno netto',net-c,'#5fdcb4'],['Tasse e commissione',tx+FEE,'#6f7a8f']].filter(m=>m[1]>0);return`<div class="mx">${M.map(m=>`<i style="flex:${m[1]} 1 0;background:${m[2]}"></i>`).join('')}</div><div class="lg">${M.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${nf(1).format(m[1]/v*100)}%</span>`).join('')}</div>`})():'';
+ $('mix').innerHTML=g>0?(()=>{const M=[['Versato',c,'#fff'],['Guadagno netto',net-c,'#3ee0a6'],['Tasse e commissione',tx+FEE,'#ff8577']].filter(m=>m[1]>0);return`<div class="mx">${M.map(m=>`<i style="flex:${m[1]} 1 0;background:${m[2]}"></i>`).join('')}</div><div class="lg">${M.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${nf(1).format(m[1]/v*100)}%</span>`).join('')}</div>`})():'';
  $('sl').innerHTML=[['Valore di oggi',E(v)],['Hai versato',E(c)],['Guadagno prima delle tasse',`<span class="${cl(g)}">${S(g)} (${P(g/c)})</span>`],['Tasse stimate (26%)',tx?'−'+E(tx):'nessuna'],['Commissione di vendita','−'+E(FEE)],['Guadagno netto',`<span class="${cl(net-c)}">${S(net-c)}</span>`],['Netto per ogni quota',E(net/q)],['Netto in tasca',E(net),'tot']].map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
  const lo=A.reduce((a,b)=>b.p<a.p?b:a),hi=A.reduce((a,b)=>b.p>a.p?b:a);
  $('recs').textContent=`Tra il migliore e il peggiore ci sono ${E(hi.p-lo.p)} a quota.`;
@@ -193,15 +242,15 @@ function draw(){
  const th=max.p*.95,la=A.at(-1);
  const sig=[L.p<=th&&`Il prezzo è almeno il 5% sotto il massimo (${E(max.p)})`,L.p<avg&&`Il prezzo è sotto la tua media (${E(avg)})`].filter(Boolean);
  $('al').hidden=!sig.length;$('al').textContent=sig.join('. ')+'.';
- $('sig').innerHTML=[['Rispetto al massimo registrato',L.p/max.p-1,`Massimo ${E(max.p)} il ${sh(max.d)}. L'avviso scatta sotto ${E(th)}.`],['Rispetto alla tua media',L.p/avg-1,`Media ${E(avg)}. L'avviso scatta sotto questa cifra.`],['Rispetto all\'ultimo acquisto',L.p/la.p-1,`${E(la.p)} il ${sh(la.d)}.`]].map(r=>`<div class="sig"><span>${r[0]}</span><b>${P(r[1])}</b><span class="mut">${r[2]}</span></div>`).join('');
+ $('sig').innerHTML=[['Rispetto al massimo registrato',L.p/max.p-1,`Massimo ${E(max.p)} il ${sh(max.d)}. L'avviso scatta sotto ${E(th)}.`],['Rispetto alla tua media',L.p/avg-1,`Media ${E(avg)}. L'avviso scatta sotto questa cifra.`],['Rispetto all\'ultimo acquisto',L.p/la.p-1,`${E(la.p)} il ${sh(la.d)}.`]].map((r,j)=>`<div class="sig">${ic(['peak','avg','last'][j],['acc','gold','vio'][j])}<span>${r[0]}</span><b>${P(r[1])}</b><span class="mut">${r[2]}</span></div>`).join('');
  let n=new Date();n=new Date(n.getFullYear(),n.getMonth()+(n.getDate()>4?1:0),2);if(n.getDay()==6)n.setDate(4);if(n.getDay()==0)n.setDate(3);
  $('pos').innerHTML=[['Quote possedute',nf(6).format(q)],['Prezzo medio, sotto cui saresti in perdita',E(avg)],['Acquisti fatti',A.length],['Prossimo versamento previsto',n.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})],['Bollo stimato in un anno',E(v*.002)]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
- $('how').innerHTML=[['Dividendi','Reinvestiti in automatico dentro il fondo: non ti arriva nulla, ma il prezzo della quota cresce. Nessuna data da segnare.'],['Costo del fondo','0,14% l\'anno, già tolto dal prezzo: circa '+E(v*.0014)+' l\'anno oggi.'],['Tasse','Il 26% sul guadagno solo quando vendi. Più il bollo dello 0,2% l\'anno, circa '+E(v*.002)+'.']].map(r=>`<div style="display:block"><dt style="color:var(--ink);font-weight:600">${r[0]}</dt><dd style="text-align:left;font-weight:400;max-width:none;color:var(--mut);margin-top:4px">${r[1]}</dd></div>`).join('');
+ $('how').innerHTML=[['Dividendi','Reinvestiti in automatico dentro il fondo: non ti arriva nulla, ma il prezzo della quota cresce. Nessuna data da segnare.'],['Costo del fondo','0,14% l\'anno, già tolto dal prezzo: circa '+E(v*.0014)+' l\'anno oggi.'],['Tasse','Il 26% sul guadagno solo quando vendi. Più il bollo dello 0,2% l\'anno, circa '+E(v*.002)+'.']].map((r,j)=>`<div style="display:block">${ic(['div','fee','tax'][j],['teal','vio','gold'][j])}<dt style="color:var(--ink);font-weight:600">${r[0]}</dt><dd style="text-align:left;font-weight:400;max-width:none;color:var(--mut);margin-top:4px">${r[1]}</dd></div>`).join('');
  const rs=A.map(a=>a.q*L.p/a.s-1),mx=Math.max(...rs.map(Math.abs),.01);
  const rows=A.map((a,i)=>({a,r:rs[i]})).reverse();$('all').hidden=rows.length<9;$('all').textContent=more?'Mostra solo gli ultimi':'Mostra tutti i '+rows.length+' acquisti';
- $('pg').innerHTML=rows.slice(0,more||rows.length<9?999:6).map(({a,r})=>`<button class="row" data-id="${encodeURIComponent(a.id)}"><span class="mut">${sh(a.d)}</span><span><b>${E(a.p)}</b> <span class="mut">${Q(a.q)} quote, ${E(a.s)}</span><span class="bar" style="display:block"><i class="${r<0?'n':''}" style="width:${Math.abs(r)/mx*100}%"></i></span></span><span class="${cl(r)}">${P(r)}</span></button>`).join('');
+ $('pg').innerHTML=rows.slice(0,more||rows.length<9?999:6).map(({a,r})=>`<button class="row" data-id="${encodeURIComponent(a.id)}"><span class="dc"><b>${+a.d.slice(8)}</b><small>${dt(a.d).toLocaleDateString('it-IT',{month:'short'}).replace('.','')}</small></span><span><b>${E(a.p)}</b> <span class="mut">${Q(a.q)} quote, ${E(a.s)}</span><span class="bar" style="display:block"><i class="${r<0?'n':''}" style="width:${Math.abs(r)/mx*100}%"></i></span></span><span class="${cl(r)}">${P(r)}</span></button>`).join('');
  const nx=(l,x)=>l.find(k=>k>x)||l.at(-1),k1=nx([10,20,30,40,50,75,100,150,200,300,500],q),k2=nx([1e3,2500,5e3,7500,1e4,15e3,2e4,3e4,5e4,1e5,2e5],v),k3=nx([100,250,500,750,1e3,1500,2500,5e3,1e4,2e4],g);
- $('ml').innerHTML=[[k1+' quote',q/k1,'mancano '+Q(Math.max(0,k1-q))],[E(k2,0)+' di valore',v/k2,'mancano '+E(Math.max(0,k2-v))],[E(k3,0)+' di guadagno',g/k3,'mancano '+E(Math.max(0,k3-g))]].map(r=>{const f=Math.max(0,Math.min(1,r[1]));return`<div><svg viewBox="0 0 120 120" role="img" aria-label="${nf(0).format(f*100)} per cento"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="var(--acc)" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 60 60)" ${f?'':'opacity="0"'}/><text x="60" y="69" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${Math.floor(f*100)}%</text></svg><b>${r[0]}</b><span class="mut">${r[2]}</span></div>`}).join('');
+ $('ml').innerHTML=[[k1+' quote',q/k1,'mancano '+Q(Math.max(0,k1-q))],[E(k2,0)+' di valore',v/k2,'mancano '+E(Math.max(0,k2-v))],[E(k3,0)+' di guadagno',g/k3,'mancano '+E(Math.max(0,k3-g))]].map((r,j)=>{const f=Math.max(0,Math.min(1,r[1]));return`<div><svg viewBox="0 0 120 120" role="img" aria-label="${nf(0).format(f*100)} per cento"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="${['var(--acc)','var(--gold)','var(--up)'][j]}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 60 60)" ${f?'':'opacity="0"'}/><text x="60" y="69" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${Math.floor(f*100)}%</text></svg><b>${r[0]}</b><span class="mut">${r[2]}</span></div>`}).join('');
  if(!$('xp').value)$('xp').value=nf(2).format(L.p);
  what();goal();year();future();chart();
 }
@@ -212,21 +261,21 @@ function what(){if(!T)return;const a=num($('xa').value),p=num($('xp').value);
 function goal(){if(!T)return;const t=num($('gt').value),m=Math.max(0,num($('gm').value)||0);if(!(t>0)){$('go').innerHTML='<p class="mut">Scrivi la cifra che vorresti raggiungere.</p>';return}
  const f=Math.min(1,T.v/t),bar=`<p style="display:flex;justify-content:space-between;gap:10px"><b>${Math.floor(f*100)}% del percorso</b><span class="mut">${f<1?'mancano '+E(t-T.v,0):'raggiunto'}</span></p><div class="bar" style="background:var(--line);height:12px;border-radius:6px;margin:8px 0 14px"><i style="width:${f*100}%;border-radius:6px"></i></div>`;
  if(f>=1){$('go').innerHTML=bar+'<p>Obiettivo già raggiunto. Puoi alzare la cifra.</p>';return}
- $('go').innerHTML=bar+[['Favorevole',.08],['Medio',.05],['Prudente',.02]].map(([n,r])=>{const i=(1+r)**(1/12)-1;let v=T.v,k=0;while(v<t&&k<720){v=v*(1+i)+m;k++}const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);const y=Math.floor(k/12),q=k%12;
-  return`<div class="sc"><span>${n}</span><b>${k<720?d.toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'oltre 60 anni'}</b><span class="mut">ipotesi ${nf(0).format(r*100)}% l'anno${k<720?', tra '+[y?y+(y>1?' anni':' anno'):'',q?q+(q>1?' mesi':' mese'):''].filter(Boolean).join(' e '):''}</span></div>`}).join('')}
+ $('go').innerHTML=bar+[['Favorevole',.08],['Medio',.05],['Prudente',.02]].map(([n,r],ix)=>{const i=(1+r)**(1/12)-1;let v=T.v,k=0;while(v<t&&k<720){v=v*(1+i)+m;k++}const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);const y=Math.floor(k/12),q=k%12;
+  return`<div class="sc" style="--k:${['var(--up)','var(--acc)','var(--gold)'][ix]}"><span>${n}</span><b>${k<720?d.toLocaleDateString('it-IT',{month:'long',year:'numeric'}):'oltre 60 anni'}</b><span class="mut">ipotesi ${nf(0).format(r*100)}% l'anno${k<720?', tra '+[y?y+(y>1?' anni':' anno'):'',q?q+(q>1?' mesi':' mese'):''].filter(Boolean).join(' e '):''}</span></div>`}).join('')}
 let yr=0;
 function year(){const Y=[...new Set(A.map(a=>+a.d.slice(0,4)).concat(+T.L.d.slice(0,4)))].sort();if(!Y.includes(yr))yr=Y.at(-1);
  const p0=yr+'-01-01',p1=yr+'-12-31',V=A.filter(a=>a.d>=p0&&a.d<=p1),B=A.filter(a=>a.d<p0),q0=B.reduce((n,a)=>n+a.q,0),sp=V.reduce((n,a)=>n+a.s,0),bq=V.reduce((n,a)=>n+a.q,0),s0=pts.filter(p=>p.d<p0).at(-1)||pts[0],s1=pts.filter(p=>p.d<=p1).at(-1),g=(q0+bq)*s1.p-q0*s0.p-sp;
  const M=Array.from({length:12},(_,i)=>V.filter(a=>+a.d.slice(5,7)==i+1).reduce((n,a)=>n+a.s,0)),mx=Math.max(...M,1),mn=i=>new Date(2026,i,1).toLocaleDateString('it-IT',{month:'long'}),lo=V.length?V.reduce((a,b)=>b.p<a.p?b:a):null;
- $('yc').innerHTML=`<div class="yh"><b style="font-size:34px;letter-spacing:-.03em">${yr}</b>${Y.length>1?`<select id="yr" aria-label="Anno">${Y.map(y=>`<option ${y==yr?'selected':''}>${y}</option>`).join('')}</select>`:''}</div><div class="ym" role="img" aria-label="Versamenti per mese: ${M.map((v,i)=>mn(i)+' '+E(v,0)).join(', ')}">${M.map(v=>`<i class="${v?'':'z'}" style="height:${v/mx*100}%"></i>`).join('')}</div><div class="yl" aria-hidden="true">${M.map((_,i)=>`<span>${mn(i)[0].toUpperCase()}</span>`).join('')}</div><div class="yg">${[[E(sp,0),'versati in '+V.length+(V.length==1?' acquisto':' acquisti')],[S(g),'guadagno dell\'anno'],[Q(bq),'quote comprate'],[lo?E(lo.p):'—','miglior prezzo'+(lo?', '+sh(lo.d):'')]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`;
+ $('yc').innerHTML=`<div class="yh"><b style="font-size:34px;letter-spacing:-.03em">${yr}</b>${Y.length>1?`<select id="yr" aria-label="Anno">${Y.map(y=>`<option ${y==yr?'selected':''}>${y}</option>`).join('')}</select>`:''}</div><div class="ym" role="img" aria-label="Versamenti per mese: ${M.map((v,i)=>mn(i)+' '+E(v,0)).join(', ')}">${M.map((v,j)=>`<i class="${v?'':'z'}${yr==new Date().getFullYear()&&j==new Date().getMonth()?' c':''}" style="height:${v/mx*100}%"></i>`).join('')}</div><div class="yl" aria-hidden="true">${M.map((_,i)=>`<span>${mn(i)[0].toUpperCase()}</span>`).join('')}</div><div class="yg">${[[E(sp,0),'versati in '+V.length+(V.length==1?' acquisto':' acquisti')],[S(g),'guadagno dell\'anno'],[Q(bq),'quote comprate'],[lo?E(lo.p):'—','miglior prezzo'+(lo?', '+sh(lo.d):'')]].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>`;
  const e=$('yr');if(e)e.onchange=()=>{yr=+e.value;year()}}
 const el=(w,h)=>`viewBox="0 0 ${w} ${h}"`;
 function future(){if(!T)return;const inf=$('fi').checked?.02:0,df=k=>(1+inf)**(-k/12);const m=Math.max(0,num($('fm').value)||0),y=+$('fy').value,s=$('fan'),w=s.clientWidth||320,h=240;
  const sc=[['Favorevole',.08],['Medio',.05],['Prudente',.02]].map(([n,r])=>{const i=(1+r)**(1/12)-1;let v=T.v,c=T.c,a=[v];for(let k=1;k<=y*12;k++){v=v*(1+i)+m;c+=m;a.push(v)}return{n,r,a:a.map((x,k)=>x*df(k)),v:v*df(y*12),c,net:(v-Math.max(0,v-c)*TAX)*df(y*12)}});
  const M=sc[0].v*1.05,X=k=>k/(y*12)*(w-8)+4,Y=v=>h-24-v/M*(h-40),L=a=>a.map((v,k)=>X(k).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
- s.innerHTML=`<polygon points="${L(sc[0].a)} ${L(sc[2].a).split(' ').reverse().join(' ')}" fill="var(--acc)" opacity=".16"/>`+sc.map((o,i)=>`<polyline points="${L(o.a)}" fill="none" stroke="var(--acc)" stroke-width="${i==1?3.5:1.8}"/>`).join('')+`<line x1="4" x2="${w-4}" y1="${h-24}" y2="${h-24}" stroke="var(--line)"/><text x="4" y="${h-5}" font-size="13" fill="var(--mut)">oggi</text><text x="${w-4}" y="${h-5}" text-anchor="end" font-size="13" fill="var(--mut)">tra ${y} anni</text>`;
- $('fo').innerHTML=`<p class="mut" style="padding-bottom:10px">Avresti versato ${E(sc[0].c,0)}. Cifre già tolte le tasse${inf?', in euro di oggi':''}.</p>`+sc.map(o=>`<div class="sc"><span>${o.n}</span><b>${E(Math.round(o.net),0)}</b><span class="mut">ipotesi ${nf(0).format(o.r*100)}% l'anno</span></div>`).join('')}
+ s.innerHTML=`<polygon points="${L(sc[0].a)} ${L(sc[2].a).split(' ').reverse().join(' ')}" fill="var(--acc)" opacity=".16"/>`+sc.map((o,i)=>`<polyline points="${L(o.a)}" fill="none" stroke="${['var(--up)','var(--acc)','var(--gold)'][i]}" stroke-width="${i==1?3.5:1.8}"/>`).join('')+`<line x1="4" x2="${w-4}" y1="${h-24}" y2="${h-24}" stroke="var(--line)"/><text x="4" y="${h-5}" font-size="13" fill="var(--mut)">oggi</text><text x="${w-4}" y="${h-5}" text-anchor="end" font-size="13" fill="var(--mut)">tra ${y} anni</text>`;
+ $('fo').innerHTML=`<p class="mut" style="padding-bottom:10px">Avresti versato ${E(sc[0].c,0)}. Cifre già tolte le tasse${inf?', in euro di oggi':''}.</p>`+sc.map((o,i)=>`<div class="sc" style="--k:${['var(--up)','var(--acc)','var(--gold)'][i]}"><span>${o.n}</span><b>${E(Math.round(o.net),0)}</b><span class="mut">ipotesi ${nf(0).format(o.r*100)}% l'anno</span></div>`).join('')}
 let geo=null,ser=[],anim=true;
 const RG=[['1G',1,'Ultimo giorno'],['1S',7,'Ultima settimana'],['1M',31,'Ultimo mese'],['6M',183,'Ultimi 6 mesi'],['1A',366,'Ultimo anno'],['5A',1827,'Ultimi 5 anni'],['Sempre',1e5,'Da sempre']];
 $('rg').innerHTML=RG.map((x,i)=>`<button data-r="${i}" aria-pressed="${i==rng}" aria-label="${x[2]}">${x[0]}</button>`).join('');
@@ -267,13 +316,13 @@ function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHei
 /* a riposo: riepilogo del periodo e prezzo attuale */
 const dlt=(p,q)=>view?S((q.q*q.p-q.c)-(p.d==A[0].d?0:p.q*p.p-p.c))+' di guadagno':S(q.p-p.p)+' ('+P(q.p/p.p-1)+')';
 function idle(){if(!geo||!T)return;const c=$('cur');c&&c.setAttribute('visibility','hidden');at=-1;
- $('lab').textContent='Una quota oggi vale';big(T.L.p);$('nowd').textContent=T.nd;
- const a=ser[0],z=ser.at(-1),n=RG[rng][2]+': ';$('dl').textContent=ser.length<2?'':n+dlt(a,z);
+ $('lab').textContent='Una quota oggi vale';big(T.L.p);$('nowd').textContent=T.nd;$('nowd').classList.toggle('lv',!!T.lv);$('nowd').classList.toggle('cz',!!T.cz);
+ const a=ser[0],z=ser.at(-1),n=RG[rng][2]+': ';setDl(ser.length<2?'':n+dlt(a,z));
  $('read').textContent=ser.length<2?'Servono almeno due prezzi per questo periodo.':'Dal '+fd(a.d)+'. Scorri il dito sul grafico.'}
 let at=-1;
 function show(i){const p=ser[i],{X,Y,w,val}=geo,c=$('cur');if(!p||!c)return;at=i;const x=X(p.t),v=val(p),bx=Math.min(w-116,Math.max(4,x-56)),[ln,ci,re,tx]=c.children;
  ln.setAttribute('x1',x);ln.setAttribute('x2',x);ci.setAttribute('cx',x);ci.setAttribute('cy',Y(v));re.setAttribute('x',bx);tx.setAttribute('x',bx+56);tx.textContent=E(v);c.setAttribute('visibility','visible');
- $('lab').textContent=view?'Le tue quote valevano':'Una quota valeva';big(v);$('dl').textContent=i?dlt(ser[0],p):'Inizio del periodo';$('nowd').textContent=p.n;
+ $('lab').textContent=view?'Le tue quote valevano':'Una quota valeva';big(v);setDl(i?dlt(ser[0],p):'Inizio del periodo');$('nowd').classList.remove('lv','cz');$('nowd').textContent=p.n;
  const k=rng?A.filter(a=>a.d==p.d).reduce((n,a)=>n+a.s,0):0;
  $('read').textContent=p.n+': '+(view?`versato ${E(p.c)}, guadagno ${S(v-p.c)} (${P(v/p.c-1)})`:`oggi è ${P(T.L.p/p.p-1)} rispetto ad allora${k?'. Hai comprato per '+E(k):''}`)}
 /* a tutto schermo su telefono in verticale il grafico è ruotato: la X è la verticale dello schermo */
