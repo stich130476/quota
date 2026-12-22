@@ -187,7 +187,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.3.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.4.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -330,11 +330,12 @@ let geo=null,ser=[],anim=true;
 const RG=[['1G',1,'Ultimo giorno'],['1S',7,'Ultima settimana'],['1M',31,'Ultimo mese'],['6M',183,'Ultimi 6 mesi'],['1A',366,'Ultimo anno'],['5A',1827,'Ultimi 5 anni'],['Sempre',1e5,'Da sempre']];
 $('rg').innerHTML=RG.map((x,i)=>`<button data-r="${i}" aria-pressed="${i==rng}" aria-label="${x[2]}">${x[0]}</button>`).join('');
 /* punti del periodo scelto; nel giorno si parte dalla chiusura precedente */
-function dayPts(d,b){let k=null;try{k=JSON.parse(localStorage.getItem('quota-live')||'null')}catch{}const m=new Map(b.map(x=>[x.h,x]));if(k?.d==d)k.i.forEach(x=>m.set(x.h,x));if(LIVE?.d==d)m.set(LIVE.h,{h:LIVE.h,p:LIVE.p});return[...m.values()].sort((a,c)=>a.h<c.h?-1:1)}
+let GIO={};async function gio(){try{const r=await fetch('giornata.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&typeof j.giorni=='object'){GIO=j.giorni;draw()}}}catch{}}
+function dayPts(d,b){let k=null;try{k=JSON.parse(localStorage.getItem('quota-live')||'null')}catch{}const m=new Map(b.map(x=>[x.h,x]));(Array.isArray(GIO[d])?GIO[d]:[]).forEach(x=>{if(/^\d\d:\d\d$/.test(x?.h)&&+x.p>0)m.set(x.h,{h:x.h,p:+x.p})});if(k?.d==d)k.i.forEach(x=>m.set(x.h,x));if(LIVE?.d==d)m.set(LIVE.h,{h:LIVE.h,p:LIVE.p});return[...m.values()].sort((a,c)=>a.h<c.h?-1:1)}
 function series(){
  let P=pts.map(p=>({...p,n:fd(p.d)}));if(view)P=P.filter(p=>p.q>0);
  const z=P.at(-1);
- if(rng==0){const y=P.at(-2),o=R.find(x=>x.d==z.d),I=dayPts(z.d,o?.i?.length?o.i:[{h:o?.h||'17:35',p:o?.p??z.p}]),at=h=>{const[a,b]=h.split(':');return z.t+(+a*60+ +b)*6e4};
+ if(rng==0){const y=P.at(-2),o=R.find(x=>x.d==z.d),I0=dayPts(z.d,o?.i?.length?o.i:o?[{h:o.h||'17:35',p:o.p}]:[]),I=I0.length?I0:[{h:'17:35',p:z.p}],at=h=>{const[a,b]=h.split(':');return z.t+(+a*60+ +b)*6e4};
   const L=I.map(k=>({...z,p:k.p,t:at(k.h),n:'oggi alle '.replace('oggi',sh(z.d))+k.h,h:k.h}));return y?[{...y,t:Math.min(at('09:00'),L[0].t-36e5),n:'Chiusura del '+sh(y.d),h:sh(y.d)},...L]:L}
  const a=z.t-RG[rng][1]*D,i=P.findIndex(p=>p.t>=a);return P.slice(P.length-i<2?Math.max(0,i-1):i)}
 function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHeight||270,l=6,r=w-8;ser=series();if(!ser.length)return;
@@ -450,7 +451,7 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
  db.collection('storico').onSnapshot(s=>{H=s.docs.flatMap(x=>{const o=x.data();return(o.d||[]).map((d,i)=>[String(d),+o.p[i]])}).filter(k=>gd.test(k[0])&&k[1]>0);draw()},()=>{});
  db.collection('prezzi').onSnapshot(s=>{const hh=/^\d\d:\d\d$/;R=s.docs.map(x=>{const o=x.data();return{d:x.id,p:+o.p,f:String(o.f||''),h:hh.test(o.h)?o.h:'',a:Array.isArray(o.a)?[...o.a]:null,i:(Array.isArray(o.i)?o.i:[]).map(k=>({h:String(k.h),p:+k.p})).filter(k=>hh.test(k.h)&&k.p>0).sort((a,b)=>a.h<b.h?-1:1)}}).filter(r=>gd.test(r.d)&&r.p>0);if(R.length||!s.metadata?.fromCache)okR=1;draw()},bad)})();
 
-tema();live();setInterval(()=>{if(!document.hidden)live()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
+tema();live();gio();setInterval(()=>{if(!document.hidden){live();gio()}},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){live();gio()}});
 $('bk').onclick=async()=>{let d;try{d=localStorage.getItem('quota-dati')}catch{}if(!d||d=='{}'){toast('Nessun dato da copiare su questo dispositivo');return}
  const f=new File([JSON.stringify(JSON.parse(d),null,1)],'quota-dati-'+iso(new Date())+'.json',{type:'application/json'});
  try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
