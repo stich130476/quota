@@ -1,4 +1,4 @@
-# Quota
+# Zecca
 
 App personale per seguire un ETF comprato a rate: valore della quota, guadagno prima e dopo le tasse, record, grafici, obiettivo e scenari futuri.
 
