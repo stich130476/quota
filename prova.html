@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Quota · prova fonti</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<style>body{margin:0;background:#0b46c8;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:24px 18px}h1{font-size:28px;margin:0 0 6px}p{margin:0 0 18px;opacity:.85}
+.r{background:#ffffff1f;border-radius:14px;padding:14px 16px;margin-bottom:10px}.r b{display:block;font-size:17px}.r span{font-size:14px;opacity:.9;word-break:break-word}.ok{color:#9df2d4}.no{color:#ffd0ca}</style></head><body>
+<h1>Prova delle fonti</h1><p>Controllo da questo dispositivo quali siti danno il prezzo del tuo ETF. Fai uno screenshot e mandalo a Claude.</p>
+<div id="out"></div>
+<script>{
+const T=[
+ ['justETF','https://www.justetf.com/api/etfs/IE00BK5BQT80/quote?locale=it&currency=EUR&isin=IE00BK5BQT80',t=>{const j=JSON.parse(t);return (j.latestQuote?.raw??j.latestQuote?.localized)+' € · '+(j.latestQuoteDate||'')}],
+ ['Stooq','https://stooq.com/q/l/?s=vwce.de&f=sd2t2c&h&e=csv',t=>{const l=t.trim().split('\n')[1].split(',');return l[3]+' € · '+l[1]+' '+l[2]}],
+ ['Onvista','https://api.onvista.de/api/v1/instruments/query?searchValue=IE00BK5BQT80',t=>{const j=JSON.parse(t);const q=(j.list||[])[0]?.quote||(j.list||[])[0];return JSON.stringify(q).slice(0,90)}],
+ ['Börse Frankfurt','https://api.boerse-frankfurt.de/v1/data/price_information/single?isin=IE00BK5BQT80&mic=XETR',t=>{const j=JSON.parse(t);return (j.lastPrice??JSON.stringify(j).slice(0,90))+' €'}],
+];
+const out=document.getElementById('out');
+for(const[n,u,f]of T){const d=document.createElement('div');d.className='r';const b=document.createElement('b'),s=document.createElement('span');b.textContent=n+': prova in corso…';d.append(b,s);out.append(d);
+ const c=new AbortController();setTimeout(()=>c.abort(),10000);
+ fetch(u,{signal:c.signal,cache:'no-store'}).then(async r=>{const t=await r.text();if(!r.ok)throw Error('risposta '+r.status);let v;try{v=f(t)}catch(e){v='dati illeggibili: '+t.slice(0,80)}b.textContent=n+': funziona';b.className='ok';s.textContent=v})
+ .catch(e=>{b.textContent=n+': non funziona';b.className='no';s.textContent=e.name=='AbortError'?'nessuna risposta in 10 secondi':String(e.message||e)})}
+}</script></body></html>
