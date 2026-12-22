@@ -52,7 +52,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}h1{font-size:c
 #mini{position:fixed;z-index:7;inset:0 0 auto;background:#0b46c8f2;color:#fff;padding-top:env(safe-area-inset-top,0px);transform:translateY(-110%);transition:transform .25s}#mini.on{transform:none}
 @supports(backdrop-filter:blur(1px)){#mini{background:#0b46c8eb;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}}
 #mini .w{display:flex;align-items:center;gap:10px;min-height:56px}#mini b{font-size:19px;letter-spacing:-.02em}#mini span{margin-left:auto;text-align:right;font-size:13px;line-height:1.25}#mini span b{display:block;font-size:16px}
-#bar{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(440px,calc(100vw - 28px));display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:26px;background:light-dark(#fffffff5,#1b1f28f5);border:1px solid light-dark(#0000001a,#ffffff26);box-shadow:0 10px 34px #0005}
+#bar{position:fixed;z-index:8;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(500px,calc(100vw - 20px));display:grid;grid-template-columns:repeat(5,1fr);padding:5px;border-radius:26px;background:light-dark(#fffffff5,#1b1f28f5);border:1px solid light-dark(#0000001a,#ffffff26);box-shadow:0 10px 34px #0005}
 @supports(backdrop-filter:blur(1px)){#bar{background:light-dark(#ffffffb8,#1b1f28a6);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}}
 #bar a{display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:21px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;transition:background .2s,color .2s}#bar a[aria-current]{background:var(--blue);color:#fff}#bar a:focus-visible{outline:3px solid var(--acc)}#bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 main{padding-top:0}main.solo{padding-top:72px}
@@ -64,7 +64,7 @@ main{padding-top:0}main.solo{padding-top:72px}
 <div class="top"><b id="nome" style="display:flex;align-items:center;gap:9px"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0a0b10"/><g transform="translate(16 16) scale(1.12) translate(-16 -16)"><defs><linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe29a"/><stop offset=".55" stop-color="#f2bd3c"/><stop offset="1" stop-color="#c98d12"/></linearGradient></defs><circle cx="16" cy="16" r="11" fill="none" stroke="#1e6fd9" stroke-width="2.2"/><path d="M11 10.5h10l-10 11h10" fill="none" stroke="url(#zg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g></svg>Zecca</b><span class="tr"><span>VWCE<i class="x">, Vanguard FTSE</i><i class="y"> ·</i> All-World<i class="x"> Acc</i></span><button class="eye" aria-label="Nascondi le cifre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="o" d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle class="o" cx="12" cy="12" r="3"/><path class="c" d="M3 3l18 18M10.6 5.6A10 10 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.4M6.6 6.7A17 17 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9.6 9.6 0 0 0 4.3-1"/></svg></button></span></div>
 <div class="hg"><div>
 <p id="lab">Una quota oggi vale</p><p class="now" id="now">…</p><p id="dl"></p><small id="nowd">Carico i tuoi dati</small>
-<p id="due" hidden></p>
+<p id="due" hidden></p><a id="vb" class="vb" href="#avvisi" hidden></a>
 <div class="act"><button id="bA">Aggiungi acquisto</button><button id="bP">Aggiorna prezzo</button></div></div>
 <div id="box"><div class="seg"><button id="v0" aria-pressed="true">Prezzo e acquisti</button><button id="v1" aria-pressed="false">Versato e valore</button></div>
 <svg id="ch" tabindex="0" role="img" aria-label="Grafico dell'andamento: scorri con il dito o con le frecce"></svg><div class="rg"><div class="seg" id="rg"></div><button id="big" aria-label="Grafico a tutto schermo in orizzontale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div><p id="read"></p></div></div>
@@ -138,12 +138,46 @@ footer{padding:44px 0 34px;text-align:center}
 @keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* tema */
 .tm{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--edge);margin:18px 0 2px}.tm button{min-height:38px;padding:0 14px;border-radius:10px;background:none;font-size:15px;color:var(--mut)}.tm [aria-pressed=true]{background:var(--blue);color:#fff}
+
+/* ===== Zecca 2.8 ===== */
+#bar a{font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.chips button{min-height:36px;padding:0 13px;border-radius:999px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--ink);font-size:14px;font-weight:600;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.vprev{border-radius:16px;padding:0;margin-bottom:12px;font-size:15px;line-height:1.5}.vprev:not(:empty){padding:14px 16px;background:color-mix(in srgb,var(--acc) 8%,var(--bg));border:1px solid var(--edge)}.vprev b{font-weight:700}
+.vadd{width:100%}
+.vl{display:grid;gap:12px}.vl:empty::before{content:"Nessun avviso. Creane uno qui sopra: per esempio al 5% sotto il prezzo di oggi.";display:block;padding:18px;border-radius:18px;border:1.5px dashed var(--edge);color:var(--mut);text-align:center;font-size:15px}
+.va{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;padding:16px 18px;border-radius:20px;background:var(--card);border:1px solid var(--edge);position:relative;overflow:hidden}
+.va.hit{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 18%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--gold) 45%,var(--edge))}.va.off{opacity:.6}
+.va .tp{font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.va .tp small{font-size:14px;font-weight:600;color:var(--mut);margin-left:6px;letter-spacing:0}
+.va .st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);justify-self:end;white-space:nowrap}.va.hit .st{background:var(--gold);color:light-dark(#fff,#1d1600)}.va.off .st{background:var(--edge);color:var(--mut)}
+.va .ds{grid-column:1/-1;font-size:14px;color:var(--mut)}.va .ds b{color:var(--ink)}
+.va .tr2{grid-column:1/-1;height:8px;border-radius:4px;background:var(--edge);position:relative;margin:4px 0 2px}.va .tr2 i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--gold))}
+.va .bt{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}.va .bt button{min-height:36px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:14px;font-weight:600}.va .bt .x{margin-left:auto;color:var(--dn)}
+.vauto{display:grid;gap:0}.vauto div{display:grid;grid-template-columns:40px 1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--edge)}.vauto .ic{grid-row:span 2}.vauto span{font-weight:600}.vauto b{text-align:right}.vauto small{grid-column:2/-1;color:var(--mut);font-size:13.5px}
+.vn{margin-top:14px;font-size:13.5px;color:var(--mut);display:flex;gap:8px}.vn::before{content:"🔔";flex:none}
+.vb{display:flex;gap:12px;align-items:center;margin:16px 0 -4px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#f7c948,#ffb347);color:#2a1d00;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px #0003}.vb::before{content:"🔔";font-size:19px}.vb[hidden]{display:none}
+/* costanza */
+.cal{display:grid;gap:10px}.cal .yr{display:grid;grid-template-columns:44px repeat(12,1fr);gap:5px;align-items:center}.cal .yr>b{font-size:14px;color:var(--mut)}
+.cal i{display:grid;place-items:center;aspect-ratio:1;max-height:44px;border-radius:9px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-style:normal;font-size:10.5px;font-weight:700;color:var(--mut)}
+.cal i.v{background:linear-gradient(160deg,#3b6cf0,#0b46c8);color:#fff}.cal i.x{background:linear-gradient(160deg,#ffe08a,#f2bd3c);color:#3a2a00}.cal i.f{background:none;border:1.5px dashed var(--edge)}.cal i.now{outline:2px solid var(--acc);outline-offset:2px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:13px;color:var(--mut);margin-top:12px}.leg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:-10px;background:color-mix(in srgb,var(--ink) 10%,transparent)}.leg i.v{background:#2f5fe0}.leg i.x{background:#f2bd3c}
+/* a rate o tutto subito */
+.pac{display:grid;gap:14px;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--edge)}
+.pac .rw{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline}.pac .rw span{font-size:15px}.pac .rw b{font-size:20px;letter-spacing:-.01em}.pac .bb{grid-column:1/-1;height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 7%,transparent);overflow:hidden}.pac .bb i{display:block;height:100%;border-radius:7px}
+.pac .a i{background:linear-gradient(90deg,#2f5fe0,#6d4bd8)}.pac .b i{background:linear-gradient(90deg,#8a93a6,#b9c0cc)}
+.pac p{margin:2px 0 0;font-size:14.5px;line-height:1.5}.pac p.mut{font-size:13px}
+/* costi */
+.kost{display:grid;gap:12px}.kost .kr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;padding:16px 18px;border-radius:18px;background:var(--card);border:1px solid var(--edge)}.kost .kr span{font-size:15px}.kost .kr b{font-size:20px}.kost .kr small{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.kost .kr.hl{background:linear-gradient(135deg,color-mix(in srgb,var(--up) 14%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--up) 35%,var(--edge))}.kost .kr.hl b{color:var(--up)}
+@media(min-width:900px){.kost{grid-template-columns:repeat(3,1fr)}.vl{grid-template-columns:1fr 1fr}}
+/* immagine dell'anno */
+.share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;min-height:48px;border-radius:16px;background:var(--card);border:1px solid var(--edge);color:var(--ink);font-weight:600;font-size:15px}.share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* ===== Quota 2.1 ===== */
 .tr{display:flex;align-items:center;gap:12px;text-align:right}
 .eye{flex:none;width:40px;min-height:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;background:#ffffff24;color:#fff}.eye svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.eye .c{display:none}.eye[aria-pressed=true] .o{display:none}.eye[aria-pressed=true] .c{display:inline}
 #mini .eye{width:36px;height:36px;min-height:36px;margin-left:4px}
 .tr i{font-style:normal}.tr .y{display:none}@media(max-width:520px){.tr .x{display:none}.tr .y{display:inline}}
-body.hide :is(#net,#netg,#gift,#mn,#sl dd,#mix .lg,#pos dd,#pg .row>span:not(.dc),#rec .mut,#rx dd,#yc .yg b,#ml .mut,#go b,#go .mut,#fo b,#fo>.mut,#mc b,#xo,#mmt b,#mmh b,#mmr b,#mmg text.v,#mmg text.ax){filter:blur(9px);user-select:none;-webkit-user-select:none}
+body.hide :is(#net,#netg,#gift,#mn,#sl dd,#mix .lg,#pos dd,#pg .row>span:not(.dc),#rec .mut,#rx dd,#yc .yg b,#ml .mut,#go b,#go .mut,#fo b,#fo>.mut,#mc b,#xo,#mmt b,#mmh b,#mmr b,#mmg text.v,#mmg text.ax,.pac b,.kost b,.vprev b,.va .ds b){filter:blur(9px);user-select:none;-webkit-user-select:none}
 body.hide.v1 :is(#ch,#read){filter:blur(9px)}body.hide.v1 :is(#now,#dl){filter:blur(12px)}
 #gift{margin-top:10px;font-size:15px;color:#c9d2e0;display:flex;align-items:center;gap:8px}#gift::before{content:"🎁";font-size:17px}
 /* il tuo mese */
@@ -203,19 +237,26 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </style>
 <div data-t="oggi"><section class="sec" id="ms"><h2 id="msh">Il tuo mese</h2><p class="mut" id="msd"></p><div class="mg" id="mc"></div></section><section class="sec"><h2>È un momento favorevole?</h2><p class="mut">Confronti sui prezzi, non consigli: anche un prezzo basso può scendere ancora.</p><p id="al" hidden></p><div class="g2 mo"><div id="th"></div><div id="sig"></div></div></section>
 </div>
-<div data-t="acquisti" hidden><div class="hd"><h1>I tuoi acquisti</h1><button class="pri" id="bA2">Aggiungi</button></div><section class="sec"><h2>La tua posizione</h2><p class="mut">Quello che possiedi, in chiaro.</p><dl id="pos"></dl></section><section class="sec"><h2>La pagella degli acquisti</h2><p class="mut">Quanto rende oggi ogni acquisto, prima delle tasse. Tocca una riga per correggerla.</p><div id="pg"></div><button id="all" hidden></button></section>
+<div data-t="acquisti" hidden><div class="hd"><h1>I tuoi acquisti</h1><button class="pri" id="bA2">Aggiungi</button></div><section class="sec"><h2>La tua posizione</h2><p class="mut">Quello che possiedi, in chiaro.</p><dl id="pos"></dl></section><section class="sec"><h2>La tua costanza</h2><p class="mut" id="cs"></p><div class="cal" id="cal"></div><p class="leg"><i class="v"></i>versamento <i class="x"></i>con un extra <i></i>nessuno</p></section><section class="sec"><h2>La pagella degli acquisti</h2><p class="mut">Quanto rende oggi ogni acquisto, prima delle tasse. Tocca una riga per correggerla.</p><div id="pg"></div><button id="all" hidden></button></section>
 <section class="sec"><h2>Come funziona il tuo ETF</h2><p class="mut">Tre cose che l'app di Trade Republic non dice.</p><dl id="how"></dl></section>
 
 </div>
-<div data-t="record" hidden><div class="hd"><h1>Record e traguardi</h1></div><section class="sec"><h2>I prezzi di acquisto</h2><p class="mut" id="recs"></p><div class="two" id="rec"></div><dl id="rx"></dl></section><section class="sec" id="ys"><style>.yc{background:repeating-linear-gradient(90deg,#0b46c8 0 48px,#0a40b8 48px 96px);color:#fff;border-radius:22px;padding:22px}.yh{display:flex;justify-content:space-between;align-items:center;gap:12px}.yh select{width:auto;color:#0b46c8;background:#fff;font-weight:600}.ym{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:112px;align-items:end;margin:20px 0 4px}.ym i{display:block;border-radius:5px 5px 2px 2px;background:#fff;min-height:3px}.ym i.z{opacity:.28}.yl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:#dbe5ff}.yg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.yg b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}.yg span{font-size:14px;color:#dbe5ff}@media(min-width:760px){.yg{grid-template-columns:repeat(4,1fr)}}</style><h2>Il tuo anno in Zecca</h2><p class="mut">Quanto hai versato mese per mese e com'è andata.</p><div class="yc" id="yc"></div></section><section class="sec" id="mm"><h2>Mese per mese</h2><p class="mut">Quanto ti ha dato o tolto il mercato in ogni mese, dal primo all'ultimo giorno. I versamenti non contano: è solo l'effetto del prezzo, prima delle tasse.</p><div class="seg2" id="mmy" role="group" aria-label="Periodo"></div><div class="mmc"><div class="mmh" id="mmh"></div><svg id="mmg" role="img" aria-label="Guadagno o perdita di ogni mese"></svg><p class="mmr" id="mmr"></p></div><div class="mt" id="mmt"></div></section><section class="sec"><h2>Traguardi</h2><p class="mut">Il prossimo di ogni tipo.</p><div id="ml" class="rings"></div></section></div>
+<div data-t="record" hidden><div class="hd"><h1>Record e traguardi</h1></div><section class="sec"><h2>I prezzi di acquisto</h2><p class="mut" id="recs"></p><div class="two" id="rec"></div><dl id="rx"></dl></section><section class="sec" id="ys"><style>.yc{background:repeating-linear-gradient(90deg,#0b46c8 0 48px,#0a40b8 48px 96px);color:#fff;border-radius:22px;padding:22px}.yh{display:flex;justify-content:space-between;align-items:center;gap:12px}.yh select{width:auto;color:#0b46c8;background:#fff;font-weight:600}.ym{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:112px;align-items:end;margin:20px 0 4px}.ym i{display:block;border-radius:5px 5px 2px 2px;background:#fff;min-height:3px}.ym i.z{opacity:.28}.yl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:#dbe5ff}.yg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.yg b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}.yg span{font-size:14px;color:#dbe5ff}@media(min-width:760px){.yg{grid-template-columns:repeat(4,1fr)}}</style><h2>Il tuo anno in Zecca</h2><p class="mut">Quanto hai versato mese per mese e com'è andata.</p><div class="yc" id="yc"></div><button class="share" id="ysh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Crea l'immagine del tuo anno</button><canvas id="ycv" hidden></canvas></section><section class="sec" id="mm"><h2>Mese per mese</h2><p class="mut">Quanto ti ha dato o tolto il mercato in ogni mese, dal primo all'ultimo giorno. I versamenti non contano: è solo l'effetto del prezzo, prima delle tasse.</p><div class="seg2" id="mmy" role="group" aria-label="Periodo"></div><div class="mmc"><div class="mmh" id="mmh"></div><svg id="mmg" role="img" aria-label="Guadagno o perdita di ogni mese"></svg><p class="mmr" id="mmr"></p></div><div class="mt" id="mmt"></div></section><section class="sec"><h2>A rate o tutto subito?</h2><p class="mut">Il tuo piano a rate, messo a confronto con un unico acquisto di tutta la cifra il giorno del primo versamento.</p><div class="pac" id="pac"></div></section><section class="sec"><h2>Traguardi</h2><p class="mut">Il prossimo di ogni tipo.</p><div id="ml" class="rings"></div></section></div>
+<div data-t="avvisi" hidden><div class="hd"><h1>Avvisi di prezzo</h1></div>
+<section class="sec"><h2>Nuovo avviso</h2><p class="mut">Scegli il prezzo a cui ti piacerebbe comprare e quanto investiresti. Quando una quota scende fin lì, ti arriva una notifica.</p>
+<div class="tool"><div class="f"><label>Avvisami sotto (€)<input id="vp" inputmode="decimal" placeholder="es. 160"></label><label>Investirei (€)<input id="vs" inputmode="decimal" placeholder="facoltativo"></label></div>
+<div class="chips" id="vc" role="group" aria-label="Prezzi rapidi"></div><div class="vprev" id="vprev"></div><button class="pri vadd" id="vadd">Aggiungi avviso</button></div></section>
+<section class="sec"><h2>I tuoi avvisi</h2><p class="mut" id="vsub"></p><div class="vl" id="vl"></div></section>
+<section class="sec"><h2>Avvisi automatici</h2><p class="mut">Sempre attivi, non devi fare nulla.</p><div class="vauto" id="va"></div>
+<p class="vn">Le notifiche arrivano dall'app Claude una volta al giorno, verso le 19:45, dopo la chiusura della Borsa. Quando apri Zecca, un avviso raggiunto compare anche in alto nella pagina Oggi. Non sono consigli di acquisto: un prezzo basso può scendere ancora.</p></section></div>
 <div data-t="futuro" hidden><div class="hd"><h1>Prova il futuro</h1></div><div class="g2"><section class="sec"><h2>E se versassi di più?</h2><p class="mut">Prova una cifra extra: non viene salvata.</p><div class="tool"><div class="f"><label>Cifra extra (€)<input id="xa" inputmode="decimal" value="500"></label><label>Prezzo quota (€)<input id="xp" inputmode="decimal"></label></div><div id="xo"></div></div></section>
 <section class="sec"><h2>Il tuo obiettivo</h2><p class="mut">Quando potresti arrivarci continuando a versare. È una stima, non una promessa.</p><div class="tool"><div class="f"><label>Vorrei arrivare a (€)<input id="gt" inputmode="decimal" value="10.000"></label><label>Versando al mese (€)<input id="gm" inputmode="decimal" value="350"></label></div><div id="go"></div></div></section></div>
 <section class="sec fan"><h2>Uno sguardo al futuro</h2><p class="mut">Tre ipotesi, non previsioni. Nel 2022 questo ETF perse circa il 13% in un anno (fonte: extraETF).</p>
-<div class="tool"><div class="f"><label>Versamento al mese (€)<input id="fm" inputmode="decimal" value="350"></label><label>Tra quanti anni<select id="fy"><option>3</option><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label></div><label class="ck"><input type="checkbox" id="fi"> <span>Mostra in euro di oggi, con inflazione al 2% l'anno</span></label><style>.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px}.ck input{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:0;flex:none;padding:0;border-radius:8px;border:2px solid var(--mut);background:var(--card);display:grid;place-content:center;cursor:pointer}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::before{content:'';width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}.ck span{font-size:15px}</style><div class="g2"><svg id="fan" role="img" aria-label="Tre scenari futuri"></svg><div id="fo"></div></div></div></section>
+<div class="tool"><div class="f"><label>Versamento al mese (€)<input id="fm" inputmode="decimal" value="350"></label><label>Tra quanti anni<select id="fy"><option>3</option><option>5</option><option selected>10</option><option>15</option><option>20</option></select></label></div><label class="ck"><input type="checkbox" id="fi"> <span>Mostra in euro di oggi, con inflazione al 2% l'anno</span></label><style>.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px}.ck input{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:0;flex:none;padding:0;border-radius:8px;border:2px solid var(--mut);background:var(--card);display:grid;place-content:center;cursor:pointer}.ck input:checked{background:var(--blue);border-color:var(--blue)}.ck input:checked::before{content:'';width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-2px) rotate(-45deg)}.ck span{font-size:15px}</style><div class="g2"><svg id="fan" role="img" aria-label="Tre scenari futuri"></svg><div id="fo"></div></div></div></section><section class="sec"><h2>Quanto ti costa davvero</h2><p class="mut" id="ksub"></p><div class="kost" id="kost"></div></section>
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.7.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -289,7 +330,7 @@ function months(){if(!T||!pts.length||!A.length)return;const first=A[0].d.slice(
   const w=o=>o?o.q*o.p-o.c:0,g=w(p1)-w(p0),inv=A.filter(x=>x.d>=a&&x.d<=e).reduce((n,x)=>n+x.s,0),base=(p0?p0.q*p0.p:0)+inv/2;
   out.push({k,y,m,g,inv,pc:base>0?g/base:0,live:k==last&&k==iso(new Date()).slice(0,7)});
   if(++m>12){m=1;y++}}
- const Y=[...new Set(out.map(o=>o.y))];if(!mmY||(mmY>0&&!Y.includes(mmY)))mmY=Y.at(-1);
+ MMO=out;const Y=[...new Set(out.map(o=>o.y))];if(!mmY||(mmY>0&&!Y.includes(mmY)))mmY=Y.at(-1);
  $('mmy').innerHTML=(Y.length>1?Y.map(v=>`<button data-y="${v}" aria-pressed="${v==mmY}">${v}</button>`).join('')+`<button data-y="-1" aria-pressed="${mmY==-1}">Sempre</button>`:'');
  $('mmy').querySelectorAll('button').forEach(b=>b.onclick=()=>{mmY=+b.dataset.y;mmSel=null;months()});
  const all=mmY==-1,L=all?out:out.filter(o=>o.y==mmY),done=L.filter(o=>!o.live),src=done.length?done:L;
@@ -332,6 +373,82 @@ function months(){if(!T||!pts.length||!A.length)return;const first=A[0].d.slice(
  $('mmt').innerHTML=tiles;
 }
 addEventListener('resize',()=>{clearTimeout(window.__mm);window.__mm=setTimeout(months,200)});
+
+/* ===== Zecca 2.8 ===== */
+let AV=[],MMO=[];
+/* avvisi di prezzo */
+function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),mx=Math.max(...pts.map(x=>x.p),...A.map(a=>a.p));
+ const ch=[['−3%',L.p*.97],['−5%',L.p*.95],['−10%',L.p*.9],['La tua media',T.avg],['Minimo dell\'anno',yl]];
+ $('vc').innerHTML=ch.map(([t,v],i)=>`<button data-i="${i}">${t} · ${nf(2).format(v)}</button>`).join('');
+ $('vc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('vp').value=nf(2).format(ch[b.dataset.i][1]);vprev()});
+ vprev();
+ const today=iso(new Date()),act=AV.filter(a=>a.on&&!a.hit);
+ $('vsub').textContent=AV.length?`${act.length} ${act.length==1?'attivo':'attivi'}${AV.some(a=>a.hit)?' · '+AV.filter(a=>a.hit).length+' raggiunti':''}. Prezzo di oggi ${E(L.p)}.`:'';
+ $('vl').innerHTML=AV.sort((a,b)=>b.p-a.p).map(a=>{const d=a.p/L.p-1,dist=Math.max(0,Math.min(1,(mx-L.p)/(mx-a.p||1)));
+  const st=a.hit?'Raggiunto':a.on?'Attivo':'In pausa';
+  return`<div class="va${a.hit?' hit':''}${a.on?'':' off'}"><div class="tp">${E(a.p)}<small>${a.hit?'raggiunto il '+sh(a.hit):d<0?P(d)+' da oggi':'sopra il prezzo di oggi'}</small></div><span class="st">${st}</span>`+
+  (a.hit?'':`<div class="tr2" title="Quanto manca"><i style="width:${(dist*100).toFixed(1)}%"></i></div>`)+
+  `<p class="ds">${a.hit?'Il prezzo è sceso fin qui.':d<0?`Mancano <b>${E(L.p-a.p)}</b> a quota.`:'Il prezzo è già più basso: l\'avviso scatterà alla prossima verifica.'}${a.s?` Investiresti <b>${E(a.s,0)}</b>: circa <b>${nf(2).format(a.s/a.p)} quote</b>.`:''}</p>`+
+  `<div class="bt">${a.hit?`<button data-r="${a.id}">Riattiva</button>`:`<button data-t="${a.id}">${a.on?'Metti in pausa':'Riattiva'}</button>`}<button class="x" data-x="${a.id}" aria-label="Elimina l'avviso di ${E(a.p)}">Elimina</button></div></div>`}).join('');
+ const put=(a,o)=>{if(!db)return fail();const{id,...r}=a;db.doc('avvisi/'+id).set({...r,...o}).catch(fail)};
+ $('vl').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const a=AV.find(x=>x.id==b.dataset.t);put(a,{on:!a.on})});
+ $('vl').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const a=AV.find(x=>x.id==b.dataset.r);put(a,{on:true,hit:''})});
+ $('vl').querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const a=AV.find(x=>x.id==b.dataset.x),{id,...r}=a;if(!db)return fail();try{await db.doc('avvisi/'+id).delete();toast('Avviso eliminato',()=>db.doc('avvisi/'+id).set(r).catch(fail))}catch{fail()}});
+ /* raggiunto mentre guardi: lo segno */
+ act.filter(a=>L.p<=a.p).forEach(a=>put(a,{hit:L.d}));
+ const reached=AV.filter(a=>a.hit&&a.on!==false&&L.p<=a.p*1.03).sort((a,b)=>a.p-b.p)[0];
+ $('vb').hidden=!reached;if(reached)$('vb').textContent=`Prezzo sotto il tuo avviso di ${E(reached.p)}: oggi ${E(L.p)}.`;
+ /* automatici */
+ const w7=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7=w7.length?Math.max(...w7.map(x=>x.p)):L.p;
+ const AU=[['peak','acc','5% sotto il massimo',mx*.95,`Massimo ${E(mx)}`],['avg','gold','Sotto la tua media',T.avg,'Compreresti più quote con gli stessi soldi'],['last','vio','Settimana nera: −5% in 7 giorni',m7*.95,`Massimo degli ultimi 7 giorni ${E(m7)}`]];
+ $('va').innerHTML=AU.map(([ico,k,t,v,sub])=>`<div>${ic(ico,k)}<span>${t}</span><b>${E(v)}</b><small>${sub} · ${L.p<=v?'<b class="up">raggiunto</b>':'oggi '+P(v/L.p-1)}</small></div>`).join('');
+}
+function vprev(){if(!T)return;const p=num($('vp').value),m=num($('vs').value)||0,L=T.L,o=$('vprev');
+ if(!(p>0)){o.innerHTML='';return}
+ const d=p/L.p-1,q=m/p,na=(T.c+m)/(T.q+q),back=q*L.p-m;
+ o.innerHTML=`A <b>${E(p)}</b> una quota costerebbe <b>${P(d)}</b> rispetto a oggi.`+(m>0?` Con <b>${E(m,0)}</b> compreresti <b>${nf(2).format(q)} quote</b>: la tua media passerebbe da ${E(T.avg)} a <b>${E(na)}</b>. Se poi il prezzo tornasse a quello di oggi, quei ${E(m,0)} varrebbero <b class="up">${E(m+back)}</b> (${S(back)}).`:'')}
+['vp','vs'].forEach(i=>$(i).addEventListener('input',vprev));
+$('vadd').onclick=()=>{const p=num($('vp').value),m=num($('vs').value)||0;if(!(p>0))return toast('Scrivi il prezzo a cui vuoi essere avvisato');if(!db)return fail();
+ const id='v'+Date.now().toString(36);db.doc('avvisi/'+id).set({p:Math.round(p*100)/100,s:Math.round(m),on:true,hit:'',cr:iso(new Date())}).then(()=>{$('vp').value='';$('vs').value='';vprev();toast('Avviso aggiunto: ti scrivo quando scende a '+E(p))}).catch(fail)};
+
+/* costanza */
+function cost(){if(!A.length)return;const now=new Date(),cy=now.getFullYear(),cm=now.getMonth(),y0=+A[0].d.slice(0,4),by={};
+ A.forEach(a=>{const k=a.d.slice(0,7);(by[k]||=[]).push(a)});
+ let h='';for(let y=cy;y>=y0;y--){h+=`<div class="yr"><b>${y}</b>`+MN.map((m,i)=>{const k=`${y}-${String(i+1).padStart(2,'0')}`,b=by[k],fut=y>cy||(y==cy&&i>cm),x=b&&b.some(a=>a.c||a.s>360);return`<i class="${b?(x?'x':'v'):fut?'f':''}${y==cy&&i==cm?' now':''}" title="${m} ${y}${b?': '+E(b.reduce((n,a)=>n+a.s,0),0):''}">${m[0].toUpperCase()}</i>`}).join('')+'</div>'}
+ $('cal').innerHTML=h;
+ let k=0,d=new Date(cy,cm,1);if(!by[iso(d).slice(0,7)])d.setMonth(d.getMonth()-1);while(by[iso(d).slice(0,7)]){k++;d.setMonth(d.getMonth()-1)}
+ const tot=Object.keys(by).length;$('cs').textContent=k>1?`Hai versato ${k} mesi di fila, ${tot} mesi in tutto. La costanza è il segreto di un piano di accumulo.`:`${tot} mesi con almeno un versamento.`}
+
+/* a rate o tutto subito */
+function pac(){if(!T||!A.length)return;const a0=A[0],spent=T.c,lq=spent/a0.p,lv=lq*T.L.p,mv=T.v,mx=Math.max(lv,mv),diff=mv-lv;
+ $('pac').innerHTML=`<div class="rw a"><span>Il tuo piano a rate</span><b>${E(mv)}</b><div class="bb"><i style="width:${mv/mx*100}%"></i></div></div><div class="rw b"><span>Tutto il ${fd(a0.d)}, a ${E(a0.p)}</span><b>${E(lv)}</b><div class="bb"><i style="width:${lv/mx*100}%"></i></div></div>`+
+ `<p>${diff>=0?`Con le rate hai <b class="up">${S(diff)}</b> rispetto a un unico acquisto.`:`Tutto subito avrebbe reso <b>${E(-diff)}</b> in più, ${nf(2).format(lq)} quote invece di ${nf(2).format(T.q)}.`}</p><p class="mut">Stessa cifra versata in tutti e due i casi (${E(spent,0)}). È un confronto col senno di poi: le rate servono proprio a non dover indovinare il momento giusto, e non sempre i soldi sono tutti disponibili il primo giorno.</p>`}
+
+/* quanto ti costa davvero */
+function costs(){if(!T)return;const m=Math.max(0,num($('fm').value)||0),y=+$('fy').value,r=(1.05)**(1/12)-1;
+ const sim=(ter,bol)=>{let v=T.v,f=0,b=0;for(let k=1;k<=y*12;k++){v=v*(1+r)+m;const c=v*ter/12;v-=c;f+=c;if(k%12==0){const bb=v*bol;v-=bb;b+=bb}}return{v,f,b}};
+ const z=sim(.0014,.002),x=sim(.015,.002),n=sim(0,0);
+ $('ksub').textContent=`In ${y} anni, versando ${E(m,0)} al mese, con l'ipotesi media del 5% l'anno.`;
+ $('kost').innerHTML=`<div class="kr"><span>Costo del fondo (0,14%)</span><b>${E(z.f,0)}</b><small>Già tolto dal prezzo della quota, non lo paghi a parte.</small></div><div class="kr"><span>Bollo (0,2% l'anno)</span><b>${E(z.b,0)}</b><small>Lo trattiene Trade Republic una volta l'anno.</small></div><div class="kr hl"><span>Risparmio rispetto a un fondo all'1,5%</span><b>${E(z.v-x.v,0)}</b><small>È quanto avresti in più alla fine, rispetto a un tipico fondo attivo da banca.</small></div>`}
+['fm','fy'].forEach(i=>{$(i).addEventListener('input',costs);$(i).addEventListener('change',costs)});
+
+/* immagine del tuo anno */
+$('ysh').onclick=async()=>{if(!T)return;const yr=new Date().getFullYear(),Ay=A.filter(a=>a.d.startsWith(yr)),M=MMO.filter(o=>o.y==yr),c=$('ycv'),W=1080,H=1350;c.width=W;c.height=H;const x=c.getContext('2d');
+ for(let i=0;i<W;i+=120){x.fillStyle=(i/120)%2?'#0a3fb6':'#0b46c8';x.fillRect(i,0,120,H)}
+ const g=x.createRadialGradient(W,0,0,W,0,900);g.addColorStop(0,'#6d4bd8aa');g.addColorStop(1,'#6d4bd800');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const F=(w,s)=>`${w} ${s}px Onest, -apple-system, system-ui, sans-serif`;
+ x.fillStyle='#0a0b10';x.beginPath();x.roundRect(80,80,84,84,22);x.fill();x.strokeStyle='#1e6fd9';x.lineWidth=6;x.beginPath();x.arc(122,122,30,0,7);x.stroke();
+ x.strokeStyle='#f2bd3c';x.lineWidth=8;x.lineJoin='round';x.lineCap='round';x.beginPath();x.moveTo(107,107);x.lineTo(137,107);x.lineTo(107,137);x.lineTo(137,137);x.stroke();
+ x.fillStyle='#fff';x.font=F(700,44);x.fillText('Zecca',190,138);x.font=F(500,30);x.fillStyle='#cdd9ff';x.textAlign='right';x.fillText('VWCE · All-World',W-80,138);x.textAlign='left';
+ x.fillStyle='#fff';x.font=F(800,96);x.fillText('Il mio '+yr,80,330);
+ const gain=M.reduce((n,o)=>n+o.g,0),sp=Ay.reduce((n,a)=>n+a.s,0),qq=Ay.reduce((n,a)=>n+a.q,0),best=M.filter(o=>!o.live).reduce((a,b)=>!a||b.g>a.g?b:a,null);
+ x.font=F(800,120);x.fillStyle=gain>=0?'#7bf2c6':'#ffb3a8';x.fillText(S(gain).replace('\u00a0',' '),80,500);x.font=F(500,34);x.fillStyle='#dfe8ff';x.fillText('dal mercato, prima delle tasse',80,556);
+ const tl=[[E(sp,0),'versati in '+Ay.length+' acquisti'],[nf(2).format(qq),'quote comprate'],[best?MN[best.m-1]+' '+S(best.g).replace('\u00a0',' '):'—','mese migliore'],[E(T.L.p),'una quota oggi']];
+ tl.forEach(([v,l],i)=>{const cx=80+(i%2)*470,cy=650+Math.floor(i/2)*170;x.fillStyle='#ffffff1f';x.beginPath();x.roundRect(cx,cy,450,145,28);x.fill();x.fillStyle='#fff';x.font=F(700,52);x.fillText(v.replace('\u00a0',' '),cx+32,cy+72);x.font=F(500,28);x.fillStyle='#cdd9ff';x.fillText(l,cx+32,cy+115)});
+ const bars=MN.map((_,i)=>Ay.filter(a=>+a.d.slice(5,7)==i+1).reduce((n,a)=>n+a.s,0)),bm=Math.max(...bars,1);
+ bars.forEach((v,i)=>{const bw=62,gx=80+i*76,h=v/bm*130;x.fillStyle=v?'#fff':'#ffffff33';x.beginPath();x.roundRect(gx,1185-Math.max(h,6),bw,Math.max(h,6),12);x.fill();x.fillStyle='#cdd9ff';x.font=F(600,24);x.textAlign='center';x.fillText(MN[i],gx+bw/2,1225);x.textAlign='left'});
+ x.fillStyle='#ffffffcc';x.font=F(500,26);x.fillText('Versato mese per mese',80,1022);x.textAlign='right';x.fillText('Stefano Fasolato 🖤💙',W-80,1290);x.textAlign='left';
+ c.toBlob(async b=>{const f=new File([b],`zecca-${yr}.png`,{type:'image/png'});try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
 let LIVE=null;const ON='https://api.onvista.de/api/v1/instruments/FUND/156424987/snapshot';
 async function live(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(ON,{signal:c.signal,cache:'no-store'});if(!r.ok)return;const s=await r.json(),ql=Array.isArray(s?.quoteList?.list)?s.quoteList.list:[];
  const q=['LS Exchange','Lang & Schwarz','Xetra'].map(n=>ql.find(x=>x?.market?.name===n&&x.isoCurrency==='EUR'&&+x.last>0)).find(Boolean);if(!q)return;
@@ -383,7 +500,7 @@ function draw(){
  const nx=(l,x)=>l.find(k=>k>x)||l.at(-1),k1=nx([10,20,30,40,50,75,100,150,200,300,500],q),k2=nx([1e3,2500,5e3,7500,1e4,15e3,2e4,3e4,5e4,1e5,2e5],v),k3=nx([100,250,500,750,1e3,1500,2500,5e3,1e4,2e4],g);
  $('ml').innerHTML=[[k1+' quote',q/k1,'mancano '+Q(Math.max(0,k1-q))],[E(k2,0)+' di valore',v/k2,'mancano '+E(Math.max(0,k2-v))],[E(k3,0)+' di guadagno',g/k3,'mancano '+E(Math.max(0,k3-g))]].map((r,j)=>{const f=Math.max(0,Math.min(1,r[1]));return`<div><svg viewBox="0 0 120 120" role="img" aria-label="${nf(0).format(f*100)} per cento"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="${['var(--acc)','var(--gold)','var(--up)'][j]}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 60 60)" ${f?'':'opacity="0"'}/><text x="60" y="69" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${Math.floor(f*100)}%</text></svg><b>${r[0]}</b><span class="mut">${r[2]}</span></div>`}).join('');
  if(!$('xp').value)$('xp').value=nf(2).format(L.p);
- what();goal();year();months();future();chart();
+ what();goal();year();months();future();costs();avv();cost();pac();chart();
 }
 function what(){if(!T)return;const a=num($('xa').value),p=num($('xp').value);
  if(!(a>FEE&&p>0)){$('xo').innerHTML='<p class="mut">Scrivi una cifra e un prezzo.</p>';return}
@@ -499,7 +616,7 @@ $('fP').onsubmit=async e=>{e.preventDefault();const p=num($('pp').value),d=$('pd
  try{const o=R.find(x=>x.d==d),n=new Date(),h=d==iso(n)?String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'):'';await db.doc('prezzi/'+d).set({p,f:'manuale',...(o?.a?{a:o.a}:{}),...(h?{h,i:[...(o?.i||[]).filter(k=>k.h<h),{h,p}]}:{})});$('dP').close();toast('Prezzo aggiornato')}catch{er('pe','Non salvato: controlla la connessione e riprova.')}};
 ['xa','xp'].forEach(i=>$(i).addEventListener('input',what));['fm','fy','fi'].forEach(i=>$(i).addEventListener('input',future));['gt','gm'].forEach(i=>{$(i).addEventListener('input',goal);$(i).addEventListener('change',()=>{const t=num($('gt').value),m=num($('gm').value);if(db&&t>0&&m>=0)db.doc('impostazioni/obiettivo').set({t,m}).catch(fail)})});
 
-const TB=[['oggi','Oggi','<path d="M4 17l5-6 4 4 7-9"/><path d="M15 6h5v5"/>'],['acquisti','Acquisti','<path d="M5 7h14M5 12h14M5 17h9"/>'],['record','Record','<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 3 1 5 4 5M16 5h4c0 3-1 5-4 5M12 13v4M8 20h8"/>'],['futuro','Futuro','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>']];
+const TB=[['oggi','Oggi','<path d="M4 17l5-6 4 4 7-9"/><path d="M15 6h5v5"/>'],['acquisti','Acquisti','<path d="M5 7h14M5 12h14M5 17h9"/>'],['record','Record','<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 3 1 5 4 5M16 5h4c0 3-1 5-4 5M12 13v4M8 20h8"/>'],['futuro','Futuro','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],['avvisi','Avvisi','<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>']];
 $('bar').innerHTML=TB.map(t=>`<a href="#${t[0]}" data-n="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</a>`).join('');
 let tab='';const mini=()=>$('mini').classList.toggle('on',tab!='oggi'||scrollY>190),go=()=>{const n=location.hash.slice(1),t=TB.some(x=>x[0]==n)?n:'oggi';if(t==tab)return;tab=t;document.querySelectorAll('[data-t]').forEach(e=>e.hidden=e.dataset.t!=t);document.querySelectorAll('#bar a').forEach(a=>a.dataset.n==t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('main').classList.toggle('solo',t!='oggi');scrollTo(0,0);mini()};
 addEventListener('hashchange',go);addEventListener('scroll',mini,{passive:true});go();
@@ -528,6 +645,7 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
  const g=gitStore(tk),go=()=>g.sync().catch(x=>toast(x.code==401?'Token scaduto o non valido: ricollega il dispositivo.':'Senza connessione: vedi gli ultimi dati salvati.'));setTimeout(go,0);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});return g}
 (async()=>{db=await openDb();if(db==='attesa'){db=null;okA=okR=0;return}if(!db)return bad();
  db.collection('impostazioni').onSnapshot(s=>{const o=s.docs.find(x=>x.id=='obiettivo')?.data();if(o&&!['gt','gm'].includes(document.activeElement?.id)){$('gt').value=nf(0,2).format(+o.t);$('gm').value=nf(0,2).format(+o.m);goal()}},()=>{});
+ db.collection('avvisi').onSnapshot(s=>{AV=s.docs.map(x=>{const o=x.data();return{id:x.id,p:+o.p,s:+o.s||0,on:o.on!==false,hit:gd.test(o.hit)?String(o.hit):'',cr:String(o.cr||'')}}).filter(a=>a.p>0);avv()},()=>{});
  db.collection('acquisti').onSnapshot(s=>{A=s.docs.map(x=>{const o=x.data();return{id:x.id,d:String(o.d),p:+o.p,q:+o.q,s:+o.s,c:+o.c||0}}).filter(a=>gd.test(a.d)&&a.p>0&&a.q>0&&a.s>0).sort((a,b)=>a.d<b.d?-1:1);if(A.length||!s.metadata?.fromCache)okA=1;draw()},bad);
  db.collection('storico').onSnapshot(s=>{H=s.docs.flatMap(x=>{const o=x.data();return(o.d||[]).map((d,i)=>[String(d),+o.p[i]])}).filter(k=>gd.test(k[0])&&k[1]>0);draw()},()=>{});
  db.collection('prezzi').onSnapshot(s=>{const hh=/^\d\d:\d\d$/;R=s.docs.map(x=>{const o=x.data();return{d:x.id,p:+o.p,f:String(o.f||''),h:hh.test(o.h)?o.h:'',a:Array.isArray(o.a)?[...o.a]:null,i:(Array.isArray(o.i)?o.i:[]).map(k=>({h:String(k.h),p:+k.p})).filter(k=>hh.test(k.h)&&k.p>0).sort((a,b)=>a.h<b.h?-1:1)}}).filter(r=>gd.test(r.d)&&r.p>0);if(R.length||!s.metadata?.fromCache)okR=1;draw()},bad)})();
