@@ -79,7 +79,7 @@ main{padding-top:0}main.solo{padding-top:72px}
 dl{margin:0;display:grid}dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}dt{color:var(--mut)}dd{margin:0;max-width:60%;font-weight:600;text-align:right}
 .sell dl div{border-color:#2a2e37}.sell dt{color:#aab2c0}.sell dl .tot{background:var(--blue);border:0;border-radius:14px;padding:14px 16px;margin-top:8px;align-items:center}.sell .tot dt{color:#fff;font-weight:600}.sell .tot dd{font-size:24px;letter-spacing:-.02em}
 .now,.net,.rec strong,.big,.tot dd{font-variant-numeric:proportional-nums}
-@media(min-width:760px){.sell .w{grid-template-columns:1fr 1fr;gap:48px;align-items:center}.sell{padding-block:44px}}
+@media(min-width:900px){.sell .w{grid-template-columns:1fr 1fr;gap:48px;align-items:center}.sell{padding-block:44px}}
 </style>
 <section class="sell" data-t="oggi"><div class="w"><div><h2>Se vendessi tutto adesso</h2><p class="mut" style="margin:14px 0 2px">In tasca, tolte tasse e commissione</p><p class="net" id="net">…</p><p id="netg"></p><p id="gift"></p><div id="mix"></div></div><dl id="sl"></dl></div></section>
 
@@ -91,7 +91,7 @@ dl{margin:0;display:grid}dl div{display:flex;justify-content:space-between;gap:1
 #al{background:var(--blue);color:#fff;border-radius:16px;padding:16px 18px;margin-bottom:14px}
 .row{display:grid;grid-template-columns:62px minmax(0,1fr) 74px;gap:4px 12px;align-items:center;width:100%;text-align:left;background:none;border-radius:0;border-top:1px solid var(--line);padding:10px 0;font-weight:400}
 .row b{font-weight:600}.row>:last-child{text-align:right;font-weight:600}.bar{height:8px;border-radius:4px;background:var(--soft);margin-top:6px}.bar i{display:block;height:100%;border-radius:4px;background:var(--acc);min-width:3px}.bar i.n{background:var(--dn)}
-@media(min-width:760px){.two{grid-template-columns:1fr 1fr;gap:20px}.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}#pg,#pos,#rx{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
+@media(min-width:680px){.two{grid-template-columns:1fr 1fr;gap:20px}}@media(min-width:900px){.g2{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}#pos,#rx{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}@media(min-width:1000px){#pg{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}}
 </style>
 <main class="w"><style>
 .tool{background:var(--soft);border-radius:20px;padding:20px}.tool .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
@@ -133,6 +133,9 @@ footer{padding:44px 0 34px;text-align:center}
 #dl{white-space:nowrap;max-width:100%}
 @media(max-width:520px){.rings b{min-height:2.5em;display:flex;align-items:flex-end;justify-content:center}}
 @media(orientation:landscape) and (max-height:520px){.hero{padding-bottom:84px}#dl{font-size:14px}.hero .act{gap:8px}.act button{min-height:40px}}
+/* entrata morbida */
+@media(prefers-reduced-motion:no-preference){[data-t]:not([hidden])>.sec,[data-t]:not([hidden])>.hd,[data-t]:not([hidden])>.g2{animation:fi .42s cubic-bezier(.2,.7,.2,1) both}[data-t]:not([hidden])>:nth-child(2){animation-delay:.05s}[data-t]:not([hidden])>:nth-child(3){animation-delay:.1s}[data-t]:not([hidden])>:nth-child(4){animation-delay:.15s}[data-t]:not([hidden])>:nth-child(n+5){animation-delay:.2s}}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* tema */
 .tm{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--edge);margin:18px 0 2px}.tm button{min-height:38px;padding:0 14px;border-radius:10px;background:none;font-size:15px;color:var(--mut)}.tm [aria-pressed=true]{background:var(--blue);color:#fff}
 /* ===== Quota 2.1 ===== */
@@ -212,7 +215,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.6.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.7.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -260,7 +263,7 @@ function month(){const n=new Date(),pr=n.getDate()<=9,m0=new Date(n.getFullYear(
  $('msh').textContent=pr?'Com\'è andato '+mn:mn[0].toUpperCase()+mn.slice(1)+' finora';
  $('msd').textContent=pr?'Il riepilogo del mese appena chiuso, prima delle tasse.':'Dal 1° '+mn+' a oggi, prima delle tasse. Il riepilogo completo arriva all\'inizio del mese prossimo.';
  $('mc').style.setProperty('--k',`var(--${mk>=0?'up':'dn'})`);
- $('mc').innerHTML=`<div><b>${E(sp,0)}</b><span>versati${buy.length?' · '+buy.length+(buy.length>1?' acquisti':' acquisto'):''}</span></div><div><b class="${cl(mk)}">${S(mk)}</b><span>${mk>=0?'dati':'tolti'} dal mercato</span></div><div><b>${E(lo.p)}</b><span>minimo, ${sh(lo.d)}</span></div>`}
+ $('mc').innerHTML=`<div><b>${E(sp,0)}</b><span>versati${buy.length?' · '+buy.length+(buy.length>1?' acquisti':' acquisto'):''}</span></div><div><b class="${cl(mk)}">${S(mk)}</b><span>${mk>=0?'guadagnati':'persi'} col mercato</span></div><div><b>${E(lo.p)}</b><span>minimo, ${sh(lo.d)}</span></div>`}
 /* festa: ogni 5.000 € di valore superati per la prima volta */
 function party(v){let k=null;try{k=localStorage.getItem('quota-festa')}catch{}const f=Math.floor(v/5000)*5000;
  if(k===null){try{localStorage.setItem('quota-festa',f)}catch{}return}if(f<=+k||f<5000)return;try{localStorage.setItem('quota-festa',f)}catch{}
@@ -435,7 +438,7 @@ function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHei
   o+=`<path d="${q}V${h-26}H${X(t0)}Z" fill="#051f57"/>`+line+`<text x="${r-6}" y="${Math.min(h-34,Y(end.c)+20)}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">versato</text><text x="${r-6}" y="${Y(Math.max(...ys))-9}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">valore</text>`}
  else{o+=area;if(rng>3)o+=`<line x1="0" x2="${w}" y1="${Y(T.avg)}" y2="${Y(T.avg)}" stroke="#fff" stroke-dasharray="5 5" opacity=".85"/><text x="12" y="${Y(T.avg)-7}" font-size="13" font-weight="600" fill="#fff">la tua media</text>`;else o+=`<line x1="0" x2="${w}" y1="${Y(ser[0].p)}" y2="${Y(ser[0].p)}" stroke="#fff" stroke-dasharray="2 5" opacity=".8"/>`;o+=line;
   if(rng){const lo=A.reduce((a,b)=>b.p<a.p?b:a),hi=A.reduce((a,b)=>b.p>a.p?b:a),V=A.filter(k=>+dt(k.d)>=t0),c=sp>900;
-  V.forEach(k=>{const z=k===lo||k===hi;o+=`<circle cx="${X(+dt(k.d))}" cy="${Y(k.p)}" r="${z?(c?5:7):c?3:4.5}" fill="${z?'#fff':'#0b46c8'}" stroke="${z?'#090a0d':'#fff'}" stroke-width="${z?3:c?1.8:2.5}"/>`});
+  V.forEach(k=>{const z=k===lo||k===hi;if(c&&!z)return;o+=`<circle cx="${X(+dt(k.d))}" cy="${Y(k.p)}" r="${z?(c?5:7):c?3:4.5}" fill="${z?'#fff':'#0b46c8'}" stroke="${z?'#090a0d':'#fff'}" stroke-width="${z?3:c?1.8:2.5}"/>`});
   const tg=(k,t,dy)=>!c&&V.includes(k)?`<text x="${Math.min(r-34,Math.max(l+40,X(+dt(k.d))))}" y="${Y(k.p)+dy}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">${t}</text>`:'';
   o+=tg(lo,'migliore',22)+(hi!==lo?tg(hi,'peggiore',-14):'')}}
  if(ser.length>1){const vs=ser.map(val),hi=Math.max(...vs),lo=Math.min(...vs);if(!view){if(Y(lo)-Y(hi)>26)o+=tag(lo,Math.min(h-38,Y(lo)+(rng>3?0:14)));o+=tag(hi,Math.max(14,Y(hi)-16));if(rng<4&&Math.abs(Y(ser[0].p)-Y(lo))>24&&Math.abs(Y(ser[0].p)-Y(hi))>24)o+=tag(ser[0].p,Y(ser[0].p)+15,1)}}
