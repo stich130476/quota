@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prova grafico</title>
+<style>body{margin:0;padding:24px 18px 60px;background:#0b46c8;color:#fff;font:16px/1.45 system-ui}h1{font-size:30px;margin:0 0 6px}.b{background:#ffffff24;border-radius:16px;padding:14px 16px;margin-top:14px}.b h2{font-size:18px;margin:0 0 6px}pre{white-space:pre-wrap;word-break:break-all;font-size:12.5px;margin:0}</style></head><body>
+<h1>Prova grafico</h1><p>Aspetta 15 secondi, poi fai gli screenshot di tutta la pagina e mandali a Claude.</p><div id="o"></div>
+<script>
+const O=document.getElementById('o'),B='https://api.onvista.de/api/v1/instruments/FUND/156424987';
+const box=(t,x)=>{const d=document.createElement('div');d.className='b';d.innerHTML='<h2></h2><pre></pre>';d.firstChild.textContent=t;d.lastChild.textContent=x;O.append(d)};
+const cut=(x,n)=>{const s=typeof x=='string'?x:JSON.stringify(x);return s.length>n?s.slice(0,n)+' …('+s.length+')':s};
+async function get(u){const r=await fetch(u,{cache:'no-store'});const t=await r.text();let j=null;try{j=JSON.parse(t)}catch{}return{st:r.status,t,j}}
+(async()=>{let id='';
+ try{const r=await get(B+'/snapshot');const s=r.j;const ls=(s.quoteList?.list||[]).find(x=>x.market?.name=='LS Exchange'&&x.isoCurrency=='EUR');id=ls?.idNotation||'';
+  box('1. idNotation LS Exchange',String(id));
+  box('2. snapshot.chart (chiavi)',s.chart?Object.keys(s.chart).join(', '):'nessuno');
+  box('3. snapshot.chart',cut(s.chart,900))}catch(e){box('1. errore snapshot',String(e))}
+ const d=new Date(Date.now()-864e5),ds=d.toISOString().slice(0,10),de=new Date().toISOString().slice(0,10);
+ const T=[['4. chart_history 1m',`${B}/chart_history?chartType=PRICE&idNotation=${id}&resolution=1m&startDate=${ds}&endDate=${de}`],
+          ['5. chart_history 15m',`${B}/chart_history?chartType=PRICE&idNotation=${id}&resolution=15m&startDate=${ds}&endDate=${de}`],
+          ['6. eod_history',`${B}/eod_history?idNotation=${id}&range=W1&startDate=${ds}`]];
+ for(const[n,u]of T){try{const r=await get(u);box(n+' · stato '+r.st,r.j?('chiavi: '+Object.keys(r.j).join(', ')+'\n'+cut(r.j,700)):cut(r.t,300))}catch(e){box(n+' · errore',String(e))}}
+})();
+</script></body></html>
