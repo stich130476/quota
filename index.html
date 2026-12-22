@@ -195,7 +195,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.5.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.5.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -373,10 +373,10 @@ function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHei
  s.innerHTML=o+`<circle cx="${X(end.t)}" cy="${Y(val(end))}" r="4.5" fill="#fff"/><g id="cur" visibility="hidden" pointer-events="none"><line y1="20" y2="${h-26}" stroke="#fff" stroke-width="1.5"/><circle r="7" fill="#fff" stroke="#090a0d" stroke-width="3"/><rect class="bub" y="-1" width="112" height="25" rx="8" fill="#fff"/><text class="bub" y="17" text-anchor="middle" font-size="15" font-weight="700" fill="#0b46c8"></text></g>`;
  anim=false;idle()}
 /* a riposo: riepilogo del periodo e prezzo attuale */
-const dlt=(p,q)=>view?S((q.q*q.p-q.c)-(p.d==A[0].d?0:p.q*p.p-p.c))+' di guadagno':S(q.p-p.p)+' ('+P(q.p/p.p-1)+')';
+const dlt=(p,q)=>view?S((q.q*q.p-q.c)-(p.d==A[0].d?0:p.q*p.p-p.c))+' sul totale':S(q.p-p.p)+' a quota ('+P(q.p/p.p-1)+')';
 function idle(){if(!geo||!T)return;const c=$('cur');c&&c.setAttribute('visibility','hidden');at=-1;
  $('lab').textContent='Una quota oggi vale';big(T.L.p);$('nowd').textContent=T.nd;$('nowd').classList.toggle('lv',!!T.lv);$('nowd').classList.toggle('cz',!!T.cz);
- const a=ser[0],z=ser.at(-1),n=RG[rng][2]+': ';setDl(ser.length<2?'':n+dlt(a,z));
+ const a=ser[0],z=ser.at(-1),n=(rng==0&&a?'Da '+dt(a.d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','')+' '+sh(a.d):RG[rng][2])+': ';setDl(ser.length<2?'':n+dlt(a,z));
  $('read').textContent=ser.length<2?'Servono almeno due prezzi per questo periodo.':'Dal '+fd(a.d)+'. Scorri il dito sul grafico.'}
 let at=-1;
 function show(i){const p=ser[i],{X,Y,w,val}=geo,c=$('cur');if(!p||!c)return;at=i;const x=X(p.t),v=val(p),bx=Math.min(w-116,Math.max(4,x-56)),[ln,ci,re,tx]=c.children;
