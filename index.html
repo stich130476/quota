@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.2</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.3</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -398,7 +398,8 @@ function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-36
  act.filter(a=>L.p<=a.p).forEach(a=>put(a,{hit:L.d}));
  const reached=AV.filter(a=>a.hit&&a.on!==false&&L.p<=a.p*1.03).sort((a,b)=>a.p-b.p)[0];
  const w7b=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7b=w7b.length?Math.max(...w7b.map(x=>x.p)):L.p,black=L.p<=m7b*.95;
- $('vb').hidden=!reached&&!black;
+ let seen=[];try{seen=JSON.parse(localStorage.getItem('zecca-visti')||'[]')}catch{}const vk=reached?'a:'+reached.id+':'+reached.hit:black?'s:'+L.d:'';
+ $('vb').hidden=!vk||seen.includes(vk);$('vb').onclick=()=>{try{localStorage.setItem('zecca-visti',JSON.stringify([...seen,vk].slice(-50)))}catch{}$('vb').hidden=true};
  if(reached)$('vb').innerHTML=`<b>Avviso raggiunto: VWCE a ${E(L.p)}</b><span>Sotto il tuo avviso di ${E(reached.p)}${reached.s?` · con ${E(reached.s,0)} compreresti ${nf(2).format(reached.s/L.p)} quote`:''}</span>`;
  else if(black)$('vb').innerHTML=`<b>Settimana nera: VWCE a ${E(L.p)}</b><span>${P(L.p/m7b-1)} in 7 giorni · tocca per gli avvisi</span>`;
  /* automatici */
