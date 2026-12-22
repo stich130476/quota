@@ -24,6 +24,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}h1{font-size:c
 @keyframes su{from{opacity:0;transform:translateY(10px)}}@keyframes dis{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes app{from{opacity:0}}
 [data-t]{animation:su .35s ease-out}button{transition:transform .12s,background .2s}button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#due{display:flex;align-items:center;gap:10px;margin:18px 0 -4px;padding:11px 14px;border-radius:14px;background:#ffffff1f;color:#fff;font-size:15px;line-height:1.35}#due:before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#ffd15c;box-shadow:0 0 0 4px #ffd15c33}
+#bk{margin:16px 0 0 10px}
 </style></head><body>
 
 <style>
@@ -62,6 +64,7 @@ main{padding-top:0}main.solo{padding-top:72px}
 <div class="top"><b id="nome" style="display:flex;align-items:center;gap:9px"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#090a0d"/><circle cx="15" cy="15" r="9" fill="#090a0d" stroke="#fff" stroke-width="2.8"/><path d="M21 21l5.2 5.2" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M10.4 17.6l3.2-3.4 2.6 2.2 3.8-5" fill="none" stroke="#7ea6ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>Quota</b><span>VWCE, Vanguard FTSE All-World Acc</span></div>
 <div class="hg"><div>
 <p id="lab">Una quota oggi vale</p><p class="now" id="now">…</p><p id="dl"></p><small id="nowd">Carico i tuoi dati</small>
+<p id="due" hidden></p>
 <div class="act"><button id="bA">Aggiungi acquisto</button><button id="bP">Aggiorna prezzo</button></div></div>
 <div id="box"><div class="seg"><button id="v0" aria-pressed="true">Prezzo e acquisti</button><button id="v1" aria-pressed="false">Versato e valore</button></div>
 <svg id="ch" tabindex="0" role="img" aria-label="Grafico dell'andamento: scorri con il dito o con le frecce"></svg><div class="rg"><div class="seg" id="rg"></div><button id="big" aria-label="Grafico a tutto schermo in orizzontale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div><p id="read"></p></div></div>
@@ -118,7 +121,7 @@ footer{padding:44px 0 34px;text-align:center}
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione 1.6.0. Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><button id="cn" hidden style="margin-top:16px"></button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione 1.7.0. Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -148,6 +151,10 @@ const num=v=>{v=String(v).replace(/[€\s]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v
 const big=x=>{const[a,b]=E(x).split(',');$('now').innerHTML=a+'<i>,'+b+'</i>'};
 const cl=x=>x>=0?'up':'dn';
 /* prezzo quasi in diretta da Onvista (Borsa LS Exchange, la stessa di Trade Republic); se non risponde restano i prezzi salvati */
+/* avviso: manca l'acquisto del mese (dal giorno dopo il 2, spostato a lunedì se cade nel weekend; il 2 stesso dalle 15) */
+function due(){const n=new Date(),p=new Date(n.getFullYear(),n.getMonth(),2),w=p.getDay();if(w==6)p.setDate(4);if(w==0)p.setDate(3);
+ const pi=iso(p),ok=A.some(a=>a.d>=pi&&a.d.slice(0,7)==pi.slice(0,7)),t=iso(n),late=t>pi||(t==pi&&n.getHours()>=15),m=n.toLocaleDateString('it-IT',{month:'long'});
+ $('due').hidden=ok||!late;$('due').textContent=`Manca l'acquisto di ${m}: inseriscilo appena lo vedi su Trade Republic.`;$('bA').classList.toggle('pri',!ok&&late)}
 let LIVE=null;const ON='https://api.onvista.de/api/v1/instruments/FUND/156424987/snapshot';
 async function live(){try{const c=new AbortController();setTimeout(()=>c.abort(),8000);const r=await fetch(ON,{signal:c.signal,cache:'no-store'});if(!r.ok)return;const s=await r.json(),ql=Array.isArray(s?.quoteList?.list)?s.quoteList.list:[];
  const q=['LS Exchange','Lang & Schwarz','Xetra'].map(n=>ql.find(x=>x?.market?.name===n&&x.isoCurrency==='EUR'&&+x.last>0)).find(Boolean);if(!q)return;
@@ -169,7 +176,7 @@ function draw(){
  big(L.p);
  const old=Math.round((dt(iso(new Date()))-L.t)/D);
  const lr=R.find(x=>x.d==L.d),lh=lr?.h,lv=LIVE&&LIVE.d==L.d;$('nowd').textContent=T.nd=lv?'In diretta, '+LIVE.m+' alle '+LIVE.h+(LIVE.d==iso(new Date())?'':' del '+fd(L.d)):(lr?.f=='manuale'?'Prezzo inserito da te il ':lr?'Prezzo di Borsa del ':'Prezzo del ')+fd(L.d)+(lh?' alle '+lh:'')+(old>4?'. È di '+old+' giorni fa: aggiornalo':'');
- $('net').textContent=E(net);$('netg').innerHTML=`<b class="${cl(net-c)}">${S(net-c)}</b> rispetto a quanto hai versato`;
+ due();$('net').textContent=E(net);$('netg').innerHTML=`<b class="${cl(net-c)}">${S(net-c)}</b> rispetto a quanto hai versato`;
  $('mp').textContent=E(L.p);$('mn').textContent='netto '+E(net);
  $('mix').innerHTML=g>0?(()=>{const M=[['Versato',c,'#fff'],['Guadagno netto',net-c,'#5fdcb4'],['Tasse e commissione',tx+FEE,'#6f7a8f']].filter(m=>m[1]>0);return`<div class="mx">${M.map(m=>`<i style="flex:${m[1]} 1 0;background:${m[2]}"></i>`).join('')}</div><div class="lg">${M.map(m=>`<span><i style="background:${m[2]}"></i>${m[0]} ${nf(1).format(m[1]/v*100)}%</span>`).join('')}</div>`})():'';
  $('sl').innerHTML=[['Valore di oggi',E(v)],['Hai versato',E(c)],['Guadagno prima delle tasse',`<span class="${cl(g)}">${S(g)} (${P(g/c)})</span>`],['Tasse stimate (26%)',tx?'−'+E(tx):'nessuna'],['Commissione di vendita','−'+E(FEE)],['Guadagno netto',`<span class="${cl(net-c)}">${S(net-c)}</span>`],['Netto per ogni quota',E(net/q)],['Netto in tasca',E(net),'tot']].map(r=>`<div class="${r[2]||''}"><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
@@ -336,5 +343,9 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
  db.collection('prezzi').onSnapshot(s=>{const hh=/^\d\d:\d\d$/;R=s.docs.map(x=>{const o=x.data();return{d:x.id,p:+o.p,f:String(o.f||''),h:hh.test(o.h)?o.h:'',a:Array.isArray(o.a)?[...o.a]:null,i:(Array.isArray(o.i)?o.i:[]).map(k=>({h:String(k.h),p:+k.p})).filter(k=>hh.test(k.h)&&k.p>0).sort((a,b)=>a.h<b.h?-1:1)}}).filter(r=>gd.test(r.d)&&r.p>0);if(R.length||!s.metadata?.fromCache)okR=1;draw()},bad)})();
 
 live();setInterval(()=>{if(!document.hidden)live()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)live()});
+$('bk').onclick=async()=>{let d;try{d=localStorage.getItem('quota-dati')}catch{}if(!d||d=='{}'){toast('Nessun dato da copiare su questo dispositivo');return}
+ const f=new File([JSON.stringify(JSON.parse(d),null,1)],'quota-dati-'+iso(new Date())+'.json',{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
