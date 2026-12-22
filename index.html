@@ -154,7 +154,7 @@ footer{padding:44px 0 34px;text-align:center}
 .va .bt{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}.va .bt button{min-height:36px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:14px;font-weight:600}.va .bt .x{margin-left:auto;color:var(--dn)}
 .vauto{display:grid;gap:0}.vauto div{display:grid;grid-template-columns:40px 1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--edge)}.vauto .ic{grid-row:span 2}.vauto span{font-weight:600}.vauto b{text-align:right}.vauto small{grid-column:2/-1;color:var(--mut);font-size:13.5px}
 .vn{margin-top:14px;font-size:13.5px;color:var(--mut);display:flex;gap:8px}.vn::before{content:"🔔";flex:none}
-.vb{display:flex;gap:12px;align-items:center;margin:16px 0 -4px;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,#f7c948,#ffb347);color:#2a1d00;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 8px 22px #0003}.vb::before{content:"🔔";font-size:19px}.vb[hidden]{display:none}
+.vb{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;margin:16px 0 -4px;padding:13px 16px;border-radius:18px;background:linear-gradient(120deg,#ffae3d,#ff7a1a);color:#2b1200;text-decoration:none;box-shadow:0 10px 26px #ff7a1a55;animation:vbp 2.4s ease-in-out infinite}.vb::before{content:"🔔";grid-row:span 2;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff55}.vb::after{content:"›";grid-row:1/span 2;grid-column:3;font-size:26px;font-weight:700;opacity:.7}.vb b{font-size:15.5px}.vb span{font-size:14px;font-weight:500}@keyframes vbp{50%{box-shadow:0 10px 32px #ff7a1a99}}@media(prefers-reduced-motion:reduce){.vb{animation:none}}.vb[hidden]{display:none}
 /* costanza */
 .cal{display:grid;gap:10px}.cal .yr{display:grid;grid-template-columns:44px repeat(12,1fr);gap:5px;align-items:center}.cal .yr>b{font-size:14px;color:var(--mut)}
 .cal i{display:grid;place-items:center;aspect-ratio:1;max-height:44px;border-radius:9px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-style:normal;font-size:10.5px;font-weight:700;color:var(--mut)}
@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.2</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -397,7 +397,10 @@ function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-36
  /* raggiunto mentre guardi: lo segno */
  act.filter(a=>L.p<=a.p).forEach(a=>put(a,{hit:L.d}));
  const reached=AV.filter(a=>a.hit&&a.on!==false&&L.p<=a.p*1.03).sort((a,b)=>a.p-b.p)[0];
- $('vb').hidden=!reached;if(reached)$('vb').textContent=`Prezzo sotto il tuo avviso di ${E(reached.p)}: oggi ${E(L.p)}.`;
+ const w7b=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7b=w7b.length?Math.max(...w7b.map(x=>x.p)):L.p,black=L.p<=m7b*.95;
+ $('vb').hidden=!reached&&!black;
+ if(reached)$('vb').innerHTML=`<b>Avviso raggiunto: VWCE a ${E(L.p)}</b><span>Sotto il tuo avviso di ${E(reached.p)}${reached.s?` · con ${E(reached.s,0)} compreresti ${nf(2).format(reached.s/L.p)} quote`:''}</span>`;
+ else if(black)$('vb').innerHTML=`<b>Settimana nera: VWCE a ${E(L.p)}</b><span>${P(L.p/m7b-1)} in 7 giorni · tocca per gli avvisi</span>`;
  /* automatici */
  const w7=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7=w7.length?Math.max(...w7.map(x=>x.p)):L.p;
  const AU=[['peak','acc','5% sotto il massimo',mx*.95,`Massimo ${E(mx)}`],['avg','gold','Sotto la tua media',T.avg,'Compreresti più quote con gli stessi soldi'],['last','vio','Settimana nera: −5% in 7 giorni',m7*.95,`Massimo degli ultimi 7 giorni ${E(m7)}`]];
