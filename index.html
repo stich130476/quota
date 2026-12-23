@@ -39,7 +39,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}h1{font-size:c
 .seg{display:flex;background:#07307f;border-radius:12px;padding:4px;margin-bottom:10px}.seg button{flex:1;background:none;color:#fff;min-height:44px;padding:0 8px;border-radius:9px}.seg [aria-pressed=true]{background:#fff;color:#0b46c8}
 .hero svg,.fan svg{display:block;width:100%;touch-action:pan-y}#ch{height:270px}
 #read{min-height:22px;font-size:14px}.now i{font-style:normal;font-size:.52em;letter-spacing:-.02em}#dl{font-weight:600;min-height:24px}#nowd{display:block;min-height:21px}
-#ch.scr .tg{opacity:0}#ch .tg{transition:opacity .15s}@media(max-width:859px) and (orientation:portrait){#box:not(.full) #ch{width:100vw;margin-left:calc(50% - 50vw)}}.rg .seg button{font-size:15px}.rg .seg button:last-child{flex:1.55}
+#ch.scr .tg{opacity:0}.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;opacity:.85;margin:6px 0 0}.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:50%}.lg .m{background:#0b46c8;box-shadow:0 0 0 2px #fff}.lg .x{background:#f7c948;border-radius:2px;transform:rotate(45deg);box-shadow:0 0 0 1.5px #090a0d}.lg .hi{background:#5ff0b5;box-shadow:0 0 0 2px #fff}.lg .lo{background:#ff8577;box-shadow:0 0 0 2px #fff}body.v1 .lg .pk{display:none}#ch .tg{transition:opacity .15s}@media(max-width:859px) and (orientation:portrait){#box:not(.full) #ch{width:100vw;margin-left:calc(50% - 50vw)}}.rg .seg button{font-size:15px}.rg .seg button:last-child{flex:1.55}
 #ch{cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;outline-offset:3px}
 .rg{display:flex;gap:8px;margin:8px 0 10px}.rg .seg{flex:1;margin:0}.rg .seg button{padding:0 2px}#big{background:#07307f;color:#fff;padding:0;width:52px;flex:none;display:grid;place-items:center}
 #box.full{position:fixed;z-index:9;inset:0;background:var(--blue);display:flex;flex-direction:column;padding:12px max(28px,env(safe-area-inset-right,0px)) 10px max(28px,env(safe-area-inset-left,0px))}
@@ -67,7 +67,7 @@ main{padding-top:0}main.solo{padding-top:72px}
 <p id="due" hidden></p><a id="vb" class="vb" href="#avvisi" hidden></a>
 <div class="act"><button id="bA">Aggiungi acquisto</button><button id="bP">Aggiorna prezzo</button></div></div>
 <div id="box"><div class="seg"><button id="v0" aria-pressed="true">Prezzo e acquisti</button><button id="v1" aria-pressed="false">Versato e valore</button></div>
-<svg id="ch" tabindex="0" role="img" aria-label="Grafico dell'andamento: scorri con il dito o con le frecce"></svg><div class="rg"><div class="seg" id="rg"></div><button id="big" aria-label="Grafico a tutto schermo in orizzontale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div><p id="read"></p></div></div>
+<svg id="ch" tabindex="0" role="img" aria-label="Grafico dell'andamento: scorri con il dito o con le frecce"></svg><div class="rg"><div class="seg" id="rg"></div><button id="big" aria-label="Grafico a tutto schermo in orizzontale"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div><p id="read"></p><p id="lg" class="lg" aria-hidden="true"><span><i class="m"></i>mensile</span><span><i class="x"></i>extra</span><span class="pk"><i class="hi"></i>massimo</span><span class="pk"><i class="lo"></i>minimo</span></p></div></div>
 </div></header>
 
 <style>
@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.8.5</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.9.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -544,15 +544,18 @@ function series(){
  const z=P.at(-1);
  if(rng==0){const y=P.at(-2),o=R.find(x=>x.d==z.d),I0=dayPts(z.d,o?.i?.length?o.i:o?[{h:o.h||'17:35',p:o.p}]:[]),I=I0.length?I0:[{h:'17:35',p:z.p}],at=h=>{const[a,b]=h.split(':');return z.t+(+a*60+ +b)*6e4};
   const L=I.map(k=>({...z,p:k.p,t:at(k.h),n:'oggi alle '.replace('oggi',sh(z.d))+k.h,h:k.h}));return y?[{...y,t:Math.min(at('09:00'),L[0].t-36e5),n:'Chiusura del '+sh(y.d),h:sh(y.d)},...L]:L}
- const a=z.t-RG[rng][1]*D,i=P.findIndex(p=>p.t>=a),S=P.slice(P.length-i<2?Math.max(0,i-1):i),hm=h=>{const[x,y]=h.split(':');return(+x*60+ +y)*6e4};
- S.forEach(p=>{const o=R.find(x=>x.d==p.d);if(o?.h&&/^\d\d:\d\d$/.test(o.h))p.h=o.h;p.n=wd(p.d)+(p.h?', prezzo delle '+p.h:'')});
- if(rng!=1)return S;
- /* ultima settimana: oltre alla chiusura, i prezzi raccolti durante ogni giornata */
- const out=[];S.forEach(p=>{const o=R.find(x=>x.d==p.d),b=[...(o?.i||[]),...(o?[{h:o.h||'17:35',p:o.p}]:[])].filter(k=>/^\d\d:\d\d$/.test(k?.h)&&+k.p>0),I=dayPts(p.d,b);
-  if(I.length<2){out.push({...p,t:p.t+hm(p.h||'17:35')});return}
-  I.forEach(k=>out.push({...p,p:+k.p,h:k.h,t:p.t+hm(k.h),n:wd(p.d)+' alle '+k.h}))});
+ const a=z.t-RG[rng][1]*D,i=P.findIndex(p=>p.t>=a),S=P.slice(P.length-i<2?Math.max(0,i-1):i),wk=d=>dt(d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');
+ S.forEach(p=>{const o=R.find(x=>x.d==p.d);if(o?.h&&/^\d\d:\d\d$/.test(o.h))p.h=o.h;p.n=wd(p.d)+(p.h?', prezzo delle '+p.h:'');p.bw=wk(p.d)+' '+sh(p.d)});
+ if(rng<3)return S;   /* 1S e 1M: un punto al giorno */
+ /* 6M e 1A: media di ogni settimana; 5A e Sempre: media di ogni mese. Il massimo e il minimo veri restano come punti */
+ const mo=rng>4,key=p=>{if(mo)return p.d.slice(0,7);const x=dt(p.d);x.setDate(x.getDate()-(x.getDay()+6)%7);return+x},G=new Map();
+ S.forEach(p=>{const k=key(p);G.has(k)?G.get(k).push(p):G.set(k,[p])});
+ const out=[...G.values()].map(g=>{const l=g.at(-1),m=g.reduce((n,x)=>n+x.p,0)/g.length,d0=g[0].d,mn=fd(d0,{month:'long',year:'numeric'});
+  return view?{...l,bw:mo?mn:'sett. '+sh(d0)}:{...l,p:m,t:g.reduce((n,x)=>n+x.t,0)/g.length,avg:1,bw:mo?mn:'sett. del '+sh(d0),n:(mo?mn[0].toUpperCase()+mn.slice(1):'Settimana del '+fd(d0,{day:'numeric',month:'long'}))+': media di '+g.length+(g.length>1?' prezzi':' prezzo')}});
+ if(!view){const hi=S.reduce((a,b)=>b.p>a.p?b:a),lo=S.reduce((a,b)=>b.p<a.p?b:a);[hi,lo].forEach((k,j)=>{if(j&&k===hi)return;out.push({...k,pk:j?'min':'max',bw:(j?'Minimo · ':'Massimo · ')+sh(k.d),n:wd(k.d)+(j?': il prezzo più basso del periodo':': il prezzo più alto del periodo')})})}
+ const L=S.at(-1);if(!out.some(x=>x.d==L.d&&!x.avg&&!x.pk))out.push({...L});out.sort((x,y)=>x.t-y.t);
  return out}
-const wd=d=>{const t=fd(d,{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)},dal=p=>rng==0&&/^Chiusura/.test(p.n)?'dalla chiusura del '+sh(p.d):'dal '+sh(p.d)+(rng==1&&p.h?' '+p.h:'');
+const wd=d=>{const t=fd(d,{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)},dal=p=>rng==0&&/^Chiusura/.test(p.n)?'dalla chiusura del '+sh(p.d):p.avg?(rng>4?'da '+fd(p.d,{month:'long',year:'numeric'}):'dalla settimana del '+fd(p.d,{day:'numeric',month:'short',year:rng>3?'numeric':undefined})):'dal '+sh(p.d);
 function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHeight||270,l=6,r=w-8;ser=series();if(!ser.length)return;
  const t0=ser[0].t,t1=Math.max(ser.at(-1).t,t0+36e5),sp=(t1-t0)/D,val=p=>view?p.q*p.p:p.p;
  const ys=view?ser.flatMap(p=>[p.c,val(p)]):[...ser.map(val),...(rng>3?[T.avg]:[])];let a=view&&rng>3?0:Math.min(...ys),b=Math.max(...ys);const pad=(b-a)*.16||1;if(!(view&&rng>3))a-=pad;b+=pad;
@@ -571,11 +574,14 @@ function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHei
  if(view){let q='';ser.forEach((p,i)=>{q+=i?`H${X(p.t)}V${Y(p.c)}`:`M${X(p.t)} ${Y(p.c)}`});
   o+=`<path d="${q}V${h-26}H${X(t0)}Z" fill="#051f57"/>`+line+`<text x="${r-6}" y="${Math.min(h-34,Y(end.c)+20)}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">versato</text><text x="${r-6}" y="${Y(Math.max(...ys))-9}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">valore</text>`}
  else{o+=area;if(rng>3)o+=`<line x1="0" x2="${w}" y1="${Y(T.avg)}" y2="${Y(T.avg)}" stroke="#fff" stroke-dasharray="5 5" opacity=".85"/><text x="12" y="${Y(T.avg)-7}" font-size="13" font-weight="600" fill="#fff">la tua media</text>`;else o+=`<line x1="0" x2="${w}" y1="${Y(ser[0].p)}" y2="${Y(ser[0].p)}" stroke="#fff" stroke-dasharray="2 5" opacity=".8"/>`;o+=line;
-  if(rng){const lo=A.reduce((a,b)=>b.p<a.p?b:a),hi=A.reduce((a,b)=>b.p>a.p?b:a),V=A.filter(k=>+dt(k.d)>=t0),c=sp>900;
-  V.forEach(k=>{const z=k===lo||k===hi;if(c&&!z)return;o+=`<circle cx="${X(+dt(k.d))}" cy="${Y(k.p)}" r="${z?(c?5:7):c?3:4.5}" fill="${z?'#fff':'#0b46c8'}" stroke="${z?'#090a0d':'#fff'}" stroke-width="${z?3:c?1.8:2.5}"/>`});
-  const tg=(k,t,dy)=>!c&&V.includes(k)?`<text x="${Math.min(r-34,Math.max(l+40,X(+dt(k.d))))}" y="${Y(k.p)+dy}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">${t}</text>`:'';
-  o+=tg(lo,'migliore',22)+(hi!==lo?tg(hi,'peggiore',-14):'')}}
- if(ser.length>1){const vs=ser.map(val),hi=Math.max(...vs),lo=Math.min(...vs);if(!view){if(Y(lo)-Y(hi)>26)o+=tag(lo,Math.min(h-38,Y(lo)+(rng>3?0:14)));o+=tag(hi,Math.max(14,Y(hi)-16));if(rng<4&&Math.abs(Y(ser[0].p)-Y(lo))>24&&Math.abs(Y(ser[0].p)-Y(hi))>24)o+=tag(ser[0].p,Y(ser[0].p)+15,1)}}
+  if(rng){const V=A.filter(k=>+dt(k.d)>=t0),c=sp>900;
+  /* i tuoi acquisti: cerchio blu = versamento mensile, rombo oro = acquisto extra */
+  V.forEach(k=>{const x=X(+dt(k.d)),y=Y(k.p),q=c?4:5.5;o+=k.c>0?`<rect x="${x-q}" y="${y-q}" width="${2*q}" height="${2*q}" rx="1.5" transform="rotate(45 ${x} ${y})" fill="#f7c948" stroke="#090a0d" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="${c?3.2:4.5}" fill="#0b46c8" stroke="#fff" stroke-width="${c?1.8:2.5}"/>`})}}
+ if(ser.length>1&&!view){const hi=ser.reduce((a,b)=>b.p>a.p?b:a),lo=ser.reduce((a,b)=>b.p<a.p?b:a);
+  /* massimo e minimo del periodo: punti fissi con la cifra */
+  const pk=(k,up)=>{const x=X(k.t),y=Y(k.p),t=(up?'max ':'min ')+nf(2).format(k.p),q=t.length*7.6+16,side=up?y-36<2:y+38>h-26,bx=side?(x<w/2?Math.min(w-q-4,x+12):Math.max(4,x-q-12)):Math.min(w-q-4,Math.max(4,x-q/2)),by=side?y-11:up?y-36:y+14,cl=up?'#5ff0b5':'#ff8577';
+   return`<g class="tg"><rect x="${bx}" y="${by}" width="${q}" height="22" rx="7" fill="#07307f" stroke="${cl}" stroke-width="1.2"/><text x="${bx+q/2}" y="${by+15.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${t}</text></g><circle cx="${x}" cy="${y}" r="6" fill="${cl}" stroke="#fff" stroke-width="2.5"/>`};
+  if(hi.p>lo.p)o+=pk(hi,1)+pk(lo,0);if(rng<4&&Math.abs(Y(ser[0].p)-Y(lo.p))>24&&Math.abs(Y(ser[0].p)-Y(hi.p))>24)o+=tag(ser[0].p,Y(ser[0].p)+15,1)}
  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
  s.innerHTML=o+`<circle cx="${X(end.t)}" cy="${Y(val(end))}" r="4.5" fill="#fff"/><g id="cur" visibility="hidden" pointer-events="none"><line y1="44" y2="${h-26}" stroke="#fff" stroke-width="1.5"/><circle r="7" fill="#fff" stroke="#090a0d" stroke-width="3"/><rect y="0" width="150" height="42" rx="10" fill="#fff"/><text y="16" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0b46c8" opacity=".8"></text><text y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0b46c8"></text></g>`;
  anim=false;idle()}
@@ -586,9 +592,9 @@ function idle(){if(!geo||!T)return;const c=$('cur');c&&c.setAttribute('visibilit
  const a=ser[0],z=ser.at(-1),n=(rng==0&&a?'Da '+dt(a.d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','')+' '+sh(a.d):RG[rng][2])+': ';setDl(ser.length<2?'':n+dlt(a,z));
  $('read').textContent=ser.length<2?'Servono almeno due prezzi per questo periodo.':'Dal '+fd(a.d)+'. Scorri il dito sul grafico.'}
 let at=-1;
-function show(i){const p=ser[i],{X,Y,w,val}=geo,c=$('cur');if(!p||!c)return;at=i;const x=X(p.t),v=val(p),bx=Math.min(w-154,Math.max(4,x-75)),[ln,ci,re,t1,t2]=c.children,bw=rng==0?(/^Chiusura/.test(p.n)?'Chiusura '+sh(p.d):sh(p.d)+' · '+p.h):(rng==1&&p.h?sh(p.d).replace(/^/,dt(p.d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','')+' ')+' · '+p.h:dt(p.d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','')+' '+fd(p.d,{day:'numeric',month:'short',year:rng>3?'numeric':undefined}));
- ln.setAttribute('x1',x);ln.setAttribute('x2',x);ci.setAttribute('cx',x);ci.setAttribute('cy',Y(v));re.setAttribute('x',bx);t1.setAttribute('x',bx+75);t2.setAttribute('x',bx+75);t1.textContent=bw;t2.textContent=E(v);c.setAttribute('visibility','visible');$('ch').classList.add('scr');
- $('lab').textContent=view?'Le tue quote valevano':'Una quota valeva';big(v);setDl(i?(view?dlt(ser[0],p):S(p.p-ser[0].p)+' '+dal(ser[0])+' ('+P(p.p/ser[0].p-1)+')'):'Inizio del periodo');$('nowd').classList.remove('lv','cz');$('nowd').textContent=p.n;
+function show(i){const p=ser[i],{X,Y,w,val}=geo,c=$('cur');if(!p||!c)return;at=i;const x=X(p.t),v=val(p),bx=Math.min(w-154,Math.max(4,x-75)),[ln,ci,re,t1,t2]=c.children,bw=rng==0?(/^Chiusura/.test(p.n)?'Chiusura '+sh(p.d):sh(p.d)+' · '+p.h):p.bw||sh(p.d);
+ ln.setAttribute('x1',x);ln.setAttribute('x2',x);ci.setAttribute('cx',x);ci.setAttribute('cy',Y(v));re.setAttribute('x',bx);t1.setAttribute('x',bx+75);t2.setAttribute('x',bx+75);t1.textContent=bw;t2.textContent=(p.avg&&!view?'media ':'')+E(v);c.setAttribute('visibility','visible');$('ch').classList.add('scr');
+ $('lab').textContent=view?'Le tue quote valevano':p.avg?'Una quota valeva in media':'Una quota valeva';big(v);setDl(i?(view?dlt(ser[0],p):S(p.p-ser[0].p)+' '+dal(ser[0])+' ('+P(p.p/ser[0].p-1)+')'):'Inizio del periodo');$('nowd').classList.remove('lv','cz');$('nowd').textContent=p.n;
  const k=rng?A.filter(a=>a.d==p.d).reduce((n,a)=>n+a.s,0):0;
  $('read').textContent=p.n+': '+(view?`versato ${E(p.c)}, guadagno ${S(v-p.c)} (${P(v/p.c-1)})`:`da allora a oggi ${P(T.L.p/p.p-1)}${k?'. Hai comprato per '+E(k):''}`)}
 /* a tutto schermo su telefono in verticale il grafico è ruotato: la X è la verticale dello schermo */
