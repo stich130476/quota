@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.10.5</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.10.6</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -553,7 +553,14 @@ function series(){
  B.forEach((g,d)=>{if(!S.some(p=>p.d==d)){const b=S.find(p=>p.d>d)||S.at(-1),bp=g.v/g.q;Dd.push({...b,d,t:+dt(d),p:bp,buy:g,bw:(g.x?'Extra · ':'Mensile · ')+sh(d),n:wd(d)+(g.x?': acquisto extra':': versamento mensile')})}});
  Dd.sort((x,y)=>x.t-y.t);
  /* massimo e minimo del periodo che stai guardando */
- const mark=L=>{if(view||L.length<2)return L;const hi=L.reduce((a,b)=>b.p>a.p?b:a),lo=L.reduce((a,b)=>b.p<a.p?b:a);if(hi.p>lo.p){hi.pk='max';lo.pk='min';[hi,lo].forEach(k=>{if(!k.buy){k.bw=(k.pk=='max'?'Massimo · ':'Minimo · ')+sh(k.d);k.n=wd(k.d)+(k.pk=='max'?': il prezzo più alto del periodo':': il prezzo più basso del periodo')}})}return L};
+ const hm=h=>{const[x,y]=h.split(':');return(+x*60+ +y)*6e4},mark=L=>{if(view||L.length<2)return L;
+  /* massimo e minimo contano anche i prezzi raccolti durante la giornata, non solo la chiusura */
+  const C=[...L];L.forEach(p=>{const o=R.find(x=>x.d==p.d);dayPts(p.d,(o?.i||[]).filter(k=>/^\d\d:\d\d$/.test(k?.h)&&+k.p>0)).forEach(k=>{if(+k.p>0&&k.h)C.push({...p,p:+k.p,h:k.h,t:p.t+hm(k.h),intra:1,buy:null,n:wd(p.d)+' alle '+k.h})})});
+  let hi=C.reduce((a,b)=>b.p>a.p?b:a),lo=C.reduce((a,b)=>b.p<a.p?b:a);if(!(hi.p>lo.p))return L;
+  [hi,lo]=[hi,lo].map(k=>{if(!k.intra||L.some(x=>x.d==k.d&&Math.abs(x.p-k.p)<.005))return k.intra?L.find(x=>x.d==k.d&&Math.abs(x.p-k.p)<.005):k;
+   L.push(k);const z=L.filter(x=>x.d==k.d&&!x.intra&&x!==k);z.forEach(x=>{x.t=Math.max(+dt(x.d)+hm(/^\d\d:\d\d$/.test(x.h||'')?x.h:'17:35'),k.t+6e4)});return k});
+  L.sort((x,y)=>x.t-y.t);hi.pk='max';lo.pk='min';
+  [hi,lo].forEach(k=>{if(!k.buy){k.bw=(k.pk=='max'?'Massimo · ':'Minimo · ')+sh(k.d)+(k.intra?' '+k.h:'');k.n=wd(k.d)+(k.intra?' alle '+k.h:'')+(k.pk=='max'?': il prezzo più alto del periodo':': il prezzo più basso del periodo')}});return L};
  if(rng<5)return mark(Dd.map(p=>({...p})));   /* da 1S a 1A: i prezzi veri di ogni giorno, come Revolut */
  /* 5A e Sempre: media di ogni mese. Acquisti, massimo e minimo restano punti veri */
  const mo=1,key=p=>{if(mo)return p.d.slice(0,7);const x=dt(p.d);x.setDate(x.getDate()-(x.getDay()+6)%7);return+x},G=new Map();
