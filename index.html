@@ -256,7 +256,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.10.3</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.10.5</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -546,17 +546,17 @@ function series(){
   const L=I.map(k=>({...z,p:k.p,t:at(k.h),n:'oggi alle '.replace('oggi',sh(z.d))+k.h,h:k.h}));return y?[{...y,t:Math.min(at('09:00'),L[0].t-36e5),n:'Chiusura del '+sh(y.d),h:sh(y.d)},...L]:L}
  const a=z.t-RG[rng][1]*D,i=P.findIndex(p=>p.t>=a),S=P.slice(P.length-i<2?Math.max(0,i-1):i),wk=d=>dt(d).toLocaleDateString('it-IT',{weekday:'short'}).replace('.','');
  S.forEach(p=>{const o=R.find(x=>x.d==p.d);if(o?.h&&/^\d\d:\d\d$/.test(o.h))p.h=o.h;p.n=wd(p.d)+(p.h?', prezzo delle '+p.h:'');p.bw=wk(p.d)+' '+sh(p.d)});
- if(view){if(rng<3)return S}
+ if(view){if(rng<5)return S}
  /* i tuoi acquisti diventano punti della linea, al prezzo a cui hai comprato */
  const B=new Map();if(!view)A.forEach(k=>{if(k.d<S[0].d)return;const g=B.get(k.d)||{d:k.d,q:0,s:0,c:0,v:0,x:1};g.q+=k.q;g.s+=k.s;g.c+=k.c||0;g.v+=k.p*k.q;if(!(k.c>0))g.x=0;B.set(k.d,g)});
  const Dd=S.map(p=>{const g=B.get(p.d);if(!g)return p;const bp=g.v/g.q;return{...p,p:bp,buy:g,bw:(g.x?'Extra · ':'Mensile · ')+sh(p.d),n:wd(p.d)+(g.x?': acquisto extra':': versamento mensile')}});
  B.forEach((g,d)=>{if(!S.some(p=>p.d==d)){const b=S.find(p=>p.d>d)||S.at(-1),bp=g.v/g.q;Dd.push({...b,d,t:+dt(d),p:bp,buy:g,bw:(g.x?'Extra · ':'Mensile · ')+sh(d),n:wd(d)+(g.x?': acquisto extra':': versamento mensile')})}});
  Dd.sort((x,y)=>x.t-y.t);
  /* massimo e minimo del periodo che stai guardando */
- const mark=L=>{if(view||L.length<2)return L;const hi=L.reduce((a,b)=>b.p>a.p?b:a),lo=L.reduce((a,b)=>b.p<a.p?b:a);if(hi.p>lo.p){hi.pk='max';lo.pk='min'}return L};
- if(rng<3)return mark(Dd.map(p=>({...p})));   /* 1S e 1M: un punto al giorno */
- /* 6M e 1A: media di ogni settimana; 5A e Sempre: media di ogni mese. Acquisti, massimo e minimo restano punti veri */
- const mo=rng>4,key=p=>{if(mo)return p.d.slice(0,7);const x=dt(p.d);x.setDate(x.getDate()-(x.getDay()+6)%7);return+x},G=new Map();
+ const mark=L=>{if(view||L.length<2)return L;const hi=L.reduce((a,b)=>b.p>a.p?b:a),lo=L.reduce((a,b)=>b.p<a.p?b:a);if(hi.p>lo.p){hi.pk='max';lo.pk='min';[hi,lo].forEach(k=>{if(!k.buy){k.bw=(k.pk=='max'?'Massimo · ':'Minimo · ')+sh(k.d);k.n=wd(k.d)+(k.pk=='max'?': il prezzo più alto del periodo':': il prezzo più basso del periodo')}})}return L};
+ if(rng<5)return mark(Dd.map(p=>({...p})));   /* da 1S a 1A: i prezzi veri di ogni giorno, come Revolut */
+ /* 5A e Sempre: media di ogni mese. Acquisti, massimo e minimo restano punti veri */
+ const mo=1,key=p=>{if(mo)return p.d.slice(0,7);const x=dt(p.d);x.setDate(x.getDate()-(x.getDay()+6)%7);return+x},G=new Map();
  S.forEach(p=>{const k=key(p);G.has(k)?G.get(k).push(p):G.set(k,[p])});
  const out=[...G.values()].map(g=>{const l=g.at(-1),m=g.reduce((n,x)=>n+x.p,0)/g.length,d0=g[0].d,mn=fd(d0,{month:'long',year:'numeric'});
   return view?{...l,bw:mo?mn:'sett. '+sh(d0)}:{...l,p:m,t:g.reduce((n,x)=>n+x.t,0)/g.length,avg:1,bw:mo?mn:'sett. del '+sh(d0),n:(mo?mn[0].toUpperCase()+mn.slice(1):'Settimana del '+fd(d0,{day:'numeric',month:'long'}))+': media di '+g.length+(g.length>1?' prezzi':' prezzo')}});
@@ -565,7 +565,7 @@ function series(){
  sp.forEach(p=>{if(p.pk&&!p.buy){p.bw=(p.pk=='max'?'Massimo · ':'Minimo · ')+sh(p.d);p.n=wd(p.d)+(p.pk=='max'?': il prezzo più alto del periodo':': il prezzo più basso del periodo')}out.push(p)});
  const L=Dd.at(-1);if(!out.some(x=>x.d==L.d&&!x.avg))out.push({...L});out.sort((x,y)=>x.t-y.t);
  return out}
-const wd=d=>{const t=fd(d,{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)},dal=p=>rng==0&&/^Chiusura/.test(p.n)?'dalla chiusura del '+sh(p.d):p.avg?(rng>4?'da '+fd(p.d,{month:'long',year:'numeric'}):'dalla settimana del '+fd(p.d,{day:'numeric',month:'short',year:rng>3?'numeric':undefined})):'dal '+sh(p.d);
+const wd=d=>{const t=fd(d,{weekday:'long',day:'numeric',month:'long'});return t[0].toUpperCase()+t.slice(1)},dal=p=>rng==0&&/^Chiusura/.test(p.n)?'dalla chiusura del '+sh(p.d):p.avg?(rng>4?'da '+fd(p.d,{month:'long',year:'numeric'}):'dalla settimana del '+fd(p.d,{day:'numeric',month:'short',year:rng>3?'numeric':undefined})):'dal '+fd(p.d,{day:'numeric',month:'short',year:rng>3?'numeric':undefined});
 function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHeight||270,l=6,r=w-8;ser=series();if(!ser.length)return;$('lg').classList.toggle('agg',ser.some(p=>p.avg));$('lg').hidden=rng==0;
  const t0=ser[0].t,t1=Math.max(ser.at(-1).t,t0+36e5),sp=(t1-t0)/D,val=p=>view?p.q*p.p:p.p;
  const ys=view?ser.flatMap(p=>[p.c,val(p)]):[...ser.map(val),...(rng>3?[T.avg]:[])];let a=view&&rng>3?0:Math.min(...ys),b=Math.max(...ys);const pad=(b-a)*.16||1;if(!(view&&rng>3))a-=pad;b+=pad;
@@ -585,7 +585,7 @@ function chart(){if(!T)return;const s=$('ch'),w=s.clientWidth||340,h=s.clientHei
   o+=`<path d="${q}V${h-26}H${X(t0)}Z" fill="#051f57"/>`+line+`<text x="${r-6}" y="${Math.min(h-34,Y(end.c)+20)}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">versato</text><text x="${r-6}" y="${Y(Math.max(...ys))-9}" text-anchor="end" font-size="14" font-weight="600" fill="#fff">valore</text>`}
  else{o+=area;if(rng>3)o+=`<line x1="0" x2="${w}" y1="${Y(T.avg)}" y2="${Y(T.avg)}" stroke="#fff" stroke-dasharray="5 5" opacity=".85"/><text x="12" y="${Y(T.avg)-7}" font-size="13" font-weight="600" fill="#fff">il tuo prezzo medio</text>`;else o+=`<line x1="0" x2="${w}" y1="${Y(ser[0].p)}" y2="${Y(ser[0].p)}" stroke="#fff" stroke-dasharray="2 5" opacity=".8"/>`;o+=line;
   /* medie: puntini piccoli; acquisti: blu = mensile, oro = extra */
-  const c=sp>900;ser.forEach(p=>{const x=X(p.t),y=Y(p.p);if(p.avg)o+=`<circle cx="${x}" cy="${y}" r="${c?2.4:3.2}" fill="#082f86" stroke="#fff" stroke-width="1.6"/>`;
+  const c=sp>900;ser.forEach(p=>{const x=X(p.t),y=Y(p.p);if(rng==1&&!p.buy&&!p.pk&&p!==ser.at(-1))o+=`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#082f86" stroke-width="2"/>`;if(p.avg)o+=`<circle cx="${x}" cy="${y}" r="${c?2.4:3.2}" fill="#082f86" stroke="#fff" stroke-width="1.6"/>`;
    if(p.buy){const q=c?4:5.5;o+=p.buy.x?`<rect x="${x-q}" y="${y-q}" width="${2*q}" height="${2*q}" rx="1.5" transform="rotate(45 ${x} ${y})" fill="#f7c948" stroke="#090a0d" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="${c?3.6:5}" fill="#1ab2ff" stroke="#fff" stroke-width="${c?1.8:2.5}"/>`}})}
  if(ser.length>1&&!view){const hi=ser.find(p=>p.pk=='max')||ser.reduce((a,b)=>b.p>a.p?b:a),lo=ser.find(p=>p.pk=='min')||ser.reduce((a,b)=>b.p<a.p?b:a);
   /* massimo e minimo del periodo: punti fissi con la cifra */
