@@ -1,4 +1,4 @@
-const C='quota-24';
+const C='quota-25';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 /* prima la rete, poi la copia salvata: gli aggiornamenti arrivano subito e l'app si apre anche senza connessione */
