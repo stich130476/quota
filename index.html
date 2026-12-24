@@ -154,6 +154,7 @@ footer{padding:44px 0 34px;text-align:center}
 .va .bt{grid-column:1/-1;display:flex;gap:8px;margin-top:4px}.va .bt button{min-height:36px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-size:14px;font-weight:600}.va .bt .x{margin-left:auto;color:var(--dn)}
 .vauto{display:grid;gap:0}.vauto div{display:grid;grid-template-columns:40px 1fr auto;gap:2px 14px;align-items:center;padding:14px 0;border-top:1px solid var(--edge)}.vauto .ic{grid-row:span 2}.vauto span{font-weight:600}.vauto b{text-align:right}.vauto small{grid-column:2/-1;color:var(--mut);font-size:13.5px}
 .vn{margin-top:14px;font-size:13.5px;color:var(--mut);display:flex;gap:8px}.vn::before{content:"🔔";flex:none}
+.vdir{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#0b46c814;margin:0 0 14px}.vdir button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:11px;padding:10px 8px;background:none;color:inherit;cursor:pointer;min-height:42px}.vdir button.on{background:#0b46c8;color:#fff}.va .dir{font-size:12.5px;font-weight:700;opacity:.75;margin-left:6px}
 .vb{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;margin:16px 0 -4px;padding:13px 16px;border-radius:18px;background:linear-gradient(120deg,#ffae3d,#ff7a1a);color:#2b1200;text-decoration:none;box-shadow:0 10px 26px #ff7a1a55;animation:vbp 2.4s ease-in-out infinite}.vb::before{content:"🔔";grid-row:span 2;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#ffffff55}.vb::after{content:"›";grid-row:1/span 2;grid-column:3;font-size:26px;font-weight:700;opacity:.7}.vb b{font-size:15.5px}.vb span{font-size:14px;font-weight:500}@keyframes vbp{50%{box-shadow:0 10px 32px #ff7a1a99}}@media(prefers-reduced-motion:reduce){.vb{animation:none}}.vb[hidden]{display:none}
 /* costanza */
 .cal{display:grid;gap:10px}.cal .yr{display:grid;grid-template-columns:44px repeat(12,1fr);gap:5px;align-items:center}.cal .yr>b{font-size:14px;color:var(--mut)}
@@ -243,8 +244,8 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 <div data-t="record" hidden><div class="hd"><h1>Record e traguardi</h1></div><section class="sec"><h2>I prezzi di acquisto</h2><p class="mut" id="recs"></p><div class="two" id="rec"></div><dl id="rx"></dl></section><section class="sec" id="ys"><style>.yc{background:repeating-linear-gradient(90deg,#0b46c8 0 48px,#0a40b8 48px 96px);color:#fff;border-radius:22px;padding:22px}.yh{display:flex;justify-content:space-between;align-items:center;gap:12px}.yh select{width:auto;color:#0b46c8;background:#fff;font-weight:600}.ym{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;height:112px;align-items:end;margin:20px 0 4px}.ym i{display:block;border-radius:5px 5px 2px 2px;background:#fff;min-height:3px}.ym i.z{opacity:.28}.yl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;text-align:center;font-size:13px;color:#dbe5ff}.yg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.yg b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.2}.yg span{font-size:14px;color:#dbe5ff}@media(min-width:760px){.yg{grid-template-columns:repeat(4,1fr)}}</style><h2>Il tuo anno in Zecca</h2><p class="mut">Quanto hai versato mese per mese e com'è andata.</p><div class="yc" id="yc"></div><button class="share" id="ysh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Crea l'immagine del tuo anno</button><canvas id="ycv" hidden></canvas></section><section class="sec" id="mm"><h2>Mese per mese</h2><p class="mut">Quanto ti ha dato o tolto il mercato in ogni mese, dal primo all'ultimo giorno. I versamenti non contano: è solo l'effetto del prezzo, prima delle tasse.</p><div class="seg2" id="mmy" role="group" aria-label="Periodo"></div><div class="mmc"><div class="mmh" id="mmh"></div><svg id="mmg" role="img" aria-label="Guadagno o perdita di ogni mese"></svg><p class="mmr" id="mmr"></p></div><div class="mt" id="mmt"></div></section><section class="sec"><h2>A rate o tutto subito?</h2><p class="mut">Il tuo piano a rate, messo a confronto con un unico acquisto di tutta la cifra il giorno del primo versamento.</p><div class="pac" id="pac"></div></section><section class="sec"><h2>Traguardi</h2><p class="mut">Il prossimo di ogni tipo.</p><div id="ml" class="rings"></div></section></div>
 <div data-t="avvisi" hidden><div class="hd"><h1>Avvisi di prezzo</h1></div>
-<section class="sec"><h2>Nuovo avviso</h2><p class="mut">Scegli il prezzo a cui ti piacerebbe comprare e quanto investiresti. Quando una quota scende fin lì, ti arriva una notifica.</p>
-<div class="tool"><div class="f"><label>Avvisami sotto (€)<input id="vp" inputmode="decimal" placeholder="es. 160"></label><label>Investirei (€)<input id="vs" inputmode="decimal" placeholder="facoltativo"></label></div>
+<section class="sec"><h2>Nuovo avviso</h2><p class="mut" id="vtx">Scegli il prezzo a cui ti piacerebbe comprare e quanto investiresti. Quando una quota scende fin lì, ti arriva una notifica.</p>
+<div class="tool"><div class="seg vdir" id="vdir" role="group" aria-label="Direzione dell'avviso"><button data-d="giu" class="on">▼ Scende sotto</button><button data-d="su">▲ Sale sopra</button></div><div class="f"><label><span id="vlab">Avvisami sotto (€)</span><input id="vp" inputmode="decimal" placeholder="es. 160"></label><label id="vsw">Investirei (€)<input id="vs" inputmode="decimal" placeholder="facoltativo"></label></div>
 <div class="chips" id="vc" role="group" aria-label="Prezzi rapidi"></div><div class="vprev" id="vprev"></div><button class="pri vadd" id="vadd">Aggiungi avviso</button></div></section>
 <section class="sec"><h2>I tuoi avvisi</h2><p class="mut" id="vsub"></p><div class="vl" id="vl"></div></section>
 <section class="sec"><h2>Avvisi automatici</h2><p class="mut">Sempre attivi, non devi fare nulla.</p><div class="vauto" id="va"></div>
@@ -256,7 +257,7 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.10.6</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.11.0</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -377,30 +378,34 @@ addEventListener('resize',()=>{clearTimeout(window.__mm);window.__mm=setTimeout(
 /* ===== Zecca 2.8 ===== */
 let AV=[],MMO=[];
 /* avvisi di prezzo */
+let VD='giu';
 function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),mx=Math.max(...pts.map(x=>x.p),...A.map(a=>a.p));
- const ch=[['−3%',L.p*.97],['−5%',L.p*.95],['−10%',L.p*.9],['La tua media',T.avg],['Minimo dell\'anno',yl]];
+ const yh=Math.max(...pts.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),ch=VD=='su'?[['+3%',L.p*1.03],['+5%',L.p*1.05],['+10%',L.p*1.1],['Massimo dell\'anno',yh],['+20%',L.p*1.2]]:[['−3%',L.p*.97],['−5%',L.p*.95],['−10%',L.p*.9],['La tua media',T.avg],['Minimo dell\'anno',yl]];
+ $('vdir').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.d==VD);b.onclick=()=>{VD=b.dataset.d;$('vp').value='';avv()}});
+ $('vlab').textContent=VD=='su'?'Avvisami sopra (€)':'Avvisami sotto (€)';$('vsw').hidden=VD=='su';$('vp').placeholder=VD=='su'?'es. '+Math.ceil(L.p*1.05):'es. '+Math.floor(L.p*.95);
+ $('vtx').textContent=VD=='su'?'Scegli un prezzo più alto di oggi: quando una quota sale fin lì, ti arriva una notifica.':'Scegli il prezzo a cui ti piacerebbe comprare e quanto investiresti. Quando una quota scende fin lì, ti arriva una notifica.';
  $('vc').innerHTML=ch.map(([t,v],i)=>`<button data-i="${i}">${t} · ${nf(2).format(v)}</button>`).join('');
  $('vc').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('vp').value=nf(2).format(ch[b.dataset.i][1]);vprev()});
  vprev();
  const today=iso(new Date()),act=AV.filter(a=>a.on&&!a.hit);
  $('vsub').textContent=AV.length?`${act.length} ${act.length==1?'attivo':'attivi'}${AV.some(a=>a.hit)?' · '+AV.filter(a=>a.hit).length+' raggiunti':''}. Prezzo di oggi ${E(L.p)}.`:'';
- $('vl').innerHTML=AV.sort((a,b)=>b.p-a.p).map(a=>{const d=a.p/L.p-1,dist=Math.max(0,Math.min(1,(mx-L.p)/(mx-a.p||1)));
-  const st=a.hit?'Raggiunto':a.on?'Attivo':'In pausa';
-  return`<div class="va${a.hit?' hit':''}${a.on?'':' off'}"><div class="tp">${E(a.p)}<small>${a.hit?'raggiunto il '+sh(a.hit):d<0?P(d)+' da oggi':'sopra il prezzo di oggi'}</small></div><span class="st">${st}</span>`+
+ $('vl').innerHTML=AV.sort((a,b)=>b.p-a.p).map(a=>{const up=a.d=='su',d=a.p/L.p-1,dist=up?Math.max(0,Math.min(1,(L.p-yl)/(a.p-yl||1))):Math.max(0,Math.min(1,(mx-L.p)/(mx-a.p||1)));
+  const st=a.hit?'Raggiunto':a.on?'Attivo':'In pausa',far=up?d>0:d<0;
+  return`<div class="va${a.hit?' hit':''}${a.on?'':' off'}"><div class="tp">${E(a.p)}<span class="dir">${up?'▲ sopra':'▼ sotto'}</span><small>${a.hit?'raggiunto il '+sh(a.hit):far?P(d)+' da oggi':(up?'sotto':'sopra')+' il prezzo di oggi'}</small></div><span class="st">${st}</span>`+
   (a.hit?'':`<div class="tr2" title="Quanto manca"><i style="width:${(dist*100).toFixed(1)}%"></i></div>`)+
-  `<p class="ds">${a.hit?'Il prezzo è sceso fin qui.':d<0?`Mancano <b>${E(L.p-a.p)}</b> a quota.`:'Il prezzo è già più basso: l\'avviso scatterà alla prossima verifica.'}${a.s?` Investiresti <b>${E(a.s,0)}</b>: circa <b>${nf(2).format(a.s/a.p)} quote</b>.`:''}</p>`+
+  `<p class="ds">${a.hit?(up?'Il prezzo è salito fin qui.':'Il prezzo è sceso fin qui.'):far?`Mancano <b>${E(Math.abs(L.p-a.p))}</b> a quota.`:(up?'Il prezzo è già più alto':'Il prezzo è già più basso')+': l\'avviso scatterà alla prossima verifica.'}${a.s&&!up?` Investiresti <b>${E(a.s,0)}</b>: circa <b>${nf(2).format(a.s/a.p)} quote</b>.`:''}${up&&T.q?` Le tue quote varrebbero <b>${E(T.q*a.p)}</b>.`:''}</p>`+
   `<div class="bt">${a.hit?`<button data-r="${a.id}">Riattiva</button>`:`<button data-t="${a.id}">${a.on?'Metti in pausa':'Riattiva'}</button>`}<button class="x" data-x="${a.id}" aria-label="Elimina l'avviso di ${E(a.p)}">Elimina</button></div></div>`}).join('');
  const put=(a,o)=>{if(!db)return fail();const{id,...r}=a;db.doc('avvisi/'+id).set({...r,...o}).catch(fail)};
  $('vl').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const a=AV.find(x=>x.id==b.dataset.t);put(a,{on:!a.on})});
  $('vl').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const a=AV.find(x=>x.id==b.dataset.r);put(a,{on:true,hit:''})});
  $('vl').querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const a=AV.find(x=>x.id==b.dataset.x),{id,...r}=a;if(!db)return fail();try{await db.doc('avvisi/'+id).delete();toast('Avviso eliminato',()=>db.doc('avvisi/'+id).set(r).catch(fail))}catch{fail()}});
  /* raggiunto mentre guardi: lo segno */
- act.filter(a=>L.p<=a.p).forEach(a=>put(a,{hit:L.d}));
- const reached=AV.filter(a=>a.hit&&a.on!==false&&L.p<=a.p*1.03).sort((a,b)=>a.p-b.p)[0];
+ act.filter(a=>a.d=='su'?L.p>=a.p:L.p<=a.p).forEach(a=>put(a,{hit:L.d}));
+ const reached=AV.filter(a=>a.hit&&a.on!==false&&(a.d=='su'?L.p>=a.p*.97:L.p<=a.p*1.03)).sort((a,b)=>a.p-b.p)[0];
  const w7b=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7b=w7b.length?Math.max(...w7b.map(x=>x.p)):L.p,black=L.p<=m7b*.95;
  let seen=[];try{seen=JSON.parse(localStorage.getItem('zecca-visti')||'[]')}catch{}const vk=reached?'a:'+reached.id+':'+reached.hit:black?'s:'+L.d:'';
  $('vb').hidden=!vk||seen.includes(vk);$('vb').onclick=()=>{try{localStorage.setItem('zecca-visti',JSON.stringify([...seen,vk].slice(-50)))}catch{}$('vb').hidden=true};
- if(reached)$('vb').innerHTML=`<b>Avviso raggiunto: VWCE a ${E(L.p)}</b><span>Sotto il tuo avviso di ${E(reached.p)}${reached.s?` · con ${E(reached.s,0)} compreresti ${nf(2).format(reached.s/L.p)} quote`:''}</span>`;
+ if(reached)$('vb').innerHTML=`<b>Avviso raggiunto: VWCE a ${E(L.p)}</b><span>${reached.d=='su'?'Sopra':'Sotto'} il tuo avviso di ${E(reached.p)}${reached.s&&reached.d!='su'?` · con ${E(reached.s,0)} compreresti ${nf(2).format(reached.s/L.p)} quote`:''}</span>`;
  else if(black)$('vb').innerHTML=`<b>Settimana nera: VWCE a ${E(L.p)}</b><span>${P(L.p/m7b-1)} in 7 giorni · tocca per gli avvisi</span>`;
  /* automatici */
  const w7=pts.filter(x=>x.t>=L.t-7*D&&x.t<L.t),m7=w7.length?Math.max(...w7.map(x=>x.p)):L.p;
@@ -410,10 +415,11 @@ function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-36
 function vprev(){if(!T)return;const p=num($('vp').value),m=num($('vs').value)||0,L=T.L,o=$('vprev');
  if(!(p>0)){o.innerHTML='';return}
  const d=p/L.p-1,q=m/p,na=(T.c+m)/(T.q+q),back=q*L.p-m;
+ if(VD=='su'){const v=T.q*p,g=v-T.c,n=v-Math.max(0,g)*.26-1;o.innerHTML=`A <b>${E(p)}</b> una quota varrebbe <b>${P(d)}</b> rispetto a oggi.`+(T.q?` Le tue quote varrebbero <b>${E(v)}</b>: in tasca, tolte tasse e commissione, <b class="up">${E(n)}</b>.`:'');return}
  o.innerHTML=`A <b>${E(p)}</b> una quota costerebbe <b>${P(d)}</b> rispetto a oggi.`+(m>0?` Con <b>${E(m,0)}</b> compreresti <b>${nf(2).format(q)} quote</b>: la tua media passerebbe da ${E(T.avg)} a <b>${E(na)}</b>. Se poi il prezzo tornasse a quello di oggi, quei ${E(m,0)} varrebbero <b class="up">${E(m+back)}</b> (${S(back)}).`:'')}
 ['vp','vs'].forEach(i=>$(i).addEventListener('input',vprev));
 $('vadd').onclick=()=>{const p=num($('vp').value),m=num($('vs').value)||0;if(!(p>0))return toast('Scrivi il prezzo a cui vuoi essere avvisato');if(!db)return fail();
- const id='v'+Date.now().toString(36);db.doc('avvisi/'+id).set({p:Math.round(p*100)/100,s:Math.round(m),on:true,hit:'',cr:iso(new Date())}).then(()=>{$('vp').value='';$('vs').value='';vprev();toast('Avviso aggiunto: ti scrivo quando scende a '+E(p))}).catch(fail)};
+ const id='v'+Date.now().toString(36);const up=VD=='su';if(up?p<=T.L.p:false)return toast('Per un avviso "sale sopra" scegli un prezzo più alto di oggi');db.doc('avvisi/'+id).set({p:Math.round(p*100)/100,s:up?0:Math.round(m),on:true,hit:'',cr:iso(new Date()),...(up?{d:'su'}:{})}).then(()=>{$('vp').value='';$('vs').value='';vprev();toast('Avviso aggiunto: ti scrivo quando '+(up?'sale':'scende')+' a '+E(p))}).catch(fail)};
 
 /* costanza */
 function cost(){if(!A.length)return;const now=new Date(),cy=now.getFullYear(),cm=now.getMonth(),y0=+A[0].d.slice(0,4),by={};
@@ -695,7 +701,7 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
  const g=gitStore(tk),go=()=>g.sync().catch(x=>toast(x.code==401?'Token scaduto o non valido: ricollega il dispositivo.':'Senza connessione: vedi gli ultimi dati salvati.'));setTimeout(go,0);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});return g}
 (async()=>{db=await openDb();if(db==='attesa'){db=null;okA=okR=0;return}if(!db)return bad();
  db.collection('impostazioni').onSnapshot(s=>{const o=s.docs.find(x=>x.id=='obiettivo')?.data();if(o&&!['gt','gm'].includes(document.activeElement?.id)){$('gt').value=nf(0,2).format(+o.t);$('gm').value=nf(0,2).format(+o.m);goal()}},()=>{});
- db.collection('avvisi').onSnapshot(s=>{AV=s.docs.map(x=>{const o=x.data();return{id:x.id,p:+o.p,s:+o.s||0,on:o.on!==false,hit:gd.test(o.hit)?String(o.hit):'',cr:String(o.cr||'')}}).filter(a=>a.p>0);avv()},()=>{});
+ db.collection('avvisi').onSnapshot(s=>{AV=s.docs.map(x=>{const o=x.data();return{id:x.id,d:o.d=='su'?'su':'giu',p:+o.p,s:+o.s||0,on:o.on!==false,hit:gd.test(o.hit)?String(o.hit):'',cr:String(o.cr||'')}}).filter(a=>a.p>0);avv()},()=>{});
  db.collection('acquisti').onSnapshot(s=>{A=s.docs.map(x=>{const o=x.data();return{id:x.id,d:String(o.d),p:+o.p,q:+o.q,s:+o.s,c:+o.c||0}}).filter(a=>gd.test(a.d)&&a.p>0&&a.q>0&&a.s>0).sort((a,b)=>a.d<b.d?-1:1);if(A.length||!s.metadata?.fromCache)okA=1;draw()},bad);
  db.collection('storico').onSnapshot(s=>{H=s.docs.flatMap(x=>{const o=x.data();return(o.d||[]).map((d,i)=>[String(d),+o.p[i]])}).filter(k=>gd.test(k[0])&&k[1]>0);draw()},()=>{});
  db.collection('prezzi').onSnapshot(s=>{const hh=/^\d\d:\d\d$/;R=s.docs.map(x=>{const o=x.data();return{d:x.id,p:+o.p,f:String(o.f||''),h:hh.test(o.h)?o.h:'',a:Array.isArray(o.a)?[...o.a]:null,i:(Array.isArray(o.i)?o.i:[]).map(k=>({h:String(k.h),p:+k.p})).filter(k=>hh.test(k.h)&&k.p>0).sort((a,b)=>a.h<b.h?-1:1)}}).filter(r=>gd.test(r.d)&&r.p>0);if(R.length||!s.metadata?.fromCache)okR=1;draw()},bad)})();
