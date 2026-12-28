@@ -249,7 +249,11 @@ footer .vr{display:inline-block;padding:1px 9px;border-radius:999px;background:v
 .hg{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px}#box:not(.full) #ch{height:clamp(300px,calc(100vh - 400px),620px)}
 .now{font-size:clamp(76px,6.4vw,104px)}
 #kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}#kpi div{padding:13px 16px;border-radius:16px;background:#ffffff17;border:1px solid #ffffff24}#kpi div:last-child{grid-column:1/-1;background:#07307f}#kpi small{display:block;font-size:13.5px;opacity:.9}#kpi b{font-size:21px;letter-spacing:-.02em;white-space:nowrap}#kpi div:last-child b{font-size:27px}#kpi i{font-style:normal;font-size:14px;font-weight:600;margin-left:7px;color:#8df5c8}
-footer{padding-bottom:40px}}
+footer{padding-bottom:40px}
+body.fs #bar{top:35px}body.fs .hero{padding-top:35px}body.fs #mini{padding-top:28px}body.fs main.solo{padding-top:100px}body.fs #box:not(.full) #ch{height:clamp(300px,calc(100vh - 428px),620px)}
+#box.full{padding-top:36px}
+.g2>.sec{display:flex;flex-direction:column}.g2>.sec>.tool{flex:1}}
+.tool #vlab{font:inherit;color:inherit}
 @media(min-width:1200px) and (max-width:1399px) and (hover:hover) and (pointer:fine){.tr .x{display:none}.tr .y{display:inline}}
 </style>
 <div data-t="oggi"><section class="sec" id="ms"><h2 id="msh">Il tuo mese</h2><p class="mut" id="msd"></p><div class="mg" id="mc"></div></section><section class="sec"><h2>È un momento favorevole?</h2><p class="mut">Confronti sui prezzi, non consigli: anche un prezzo basso può scendere ancora.</p><p id="al" hidden></p><div class="g2 mo"><div id="th"></div><div id="sig"></div></div></section>
@@ -273,7 +277,7 @@ footer{padding-bottom:40px}}
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.13</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.14</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><button id="bk">Scarica una copia dei dati</button></footer>
 </main>
 
 <style>
@@ -538,7 +542,8 @@ function draw(){
  $('pg').innerHTML=rows.slice(0,more||rows.length<9?999:6).map(({a,r})=>`<button class="row" data-id="${encodeURIComponent(a.id)}"><span class="dc"><b>${+a.d.slice(8)}</b><small>${dt(a.d).toLocaleDateString('it-IT',{month:'short'}).replace('.','')}</small></span><span><b>${E(a.p)}</b> <span class="mut">${Q(a.q)} quote, ${E(a.s)}</span><span class="bar" style="display:block"><i class="${r<0?'n':''}" style="width:${Math.abs(r)/mx*100}%"></i></span></span><span class="${cl(r)}">${P(r)}</span></button>`).join('');
  const nx=(l,x)=>l.find(k=>k>x)||l.at(-1),k1=nx([10,20,30,40,50,75,100,150,200,300,500],q),k2=nx([1e3,2500,5e3,7500,1e4,15e3,2e4,3e4,5e4,1e5,2e5],v),k3=nx([100,250,500,750,1e3,1500,2500,5e3,1e4,2e4],g);
  $('ml').innerHTML=[[k1+' quote',q/k1,'mancano '+Q(Math.max(0,k1-q))],[E(k2,0)+' di valore',v/k2,'mancano '+E(Math.max(0,k2-v))],[E(k3,0)+' di guadagno',g/k3,'mancano '+E(Math.max(0,k3-g))]].map((r,j)=>{const f=Math.max(0,Math.min(1,r[1]));return`<div><svg viewBox="0 0 120 120" role="img" aria-label="${nf(0).format(f*100)} per cento"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="11"/><circle cx="60" cy="60" r="50" fill="none" stroke="${['var(--acc)','var(--gold)','var(--up)'][j]}" stroke-width="11" stroke-linecap="round" pathLength="100" stroke-dasharray="${f*100} 100" transform="rotate(-90 60 60)" ${f?'':'opacity="0"'}/><text x="60" y="69" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">${Math.floor(f*100)}%</text></svg><b>${r[0]}</b><span class="mut">${r[2]}</span></div>`}).join('');
- if(!$('xp').value)$('xp').value=nf(2).format(L.p);
+ /* il prezzo del simulatore segue quello di oggi finché non lo cambi tu */
+ {const x=$('xp'),n=nf(2).format(L.p);if(!x.value||x.value===x.dataset.a){if(document.activeElement!==x)x.value=x.dataset.a=n}}
  what();goal();year();months();future();costs();avv();cost();pac();chart();
 }
 function what(){if(!T)return;const a=num($('xa').value),p=num($('xp').value);
@@ -709,7 +714,10 @@ $('fP').onsubmit=async e=>{e.preventDefault();const p=num($('pp').value),d=$('pd
 
 const TB=[['oggi','Oggi','<path d="M4 17l5-6 4 4 7-9"/><path d="M15 6h5v5"/>'],['acquisti','Acquisti','<path d="M5 7h14M5 12h14M5 17h9"/>'],['record','Record','<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H4c0 3 1 5 4 5M16 5h4c0 3-1 5-4 5M12 13v4M8 20h8"/>'],['futuro','Futuro','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'],['avvisi','Avvisi','<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.6 2H4.4z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>']];
 $('bar').innerHTML=TB.map(t=>`<a href="#${t[0]}" data-n="${t[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${t[2]}</svg>${t[1]}</a>`).join('');
-let tab='';const mini=()=>$('mini').classList.toggle('on',tab!='oggi'||scrollY>190),go=()=>{const n=location.hash.slice(1),t=TB.some(x=>x[0]==n)?n:'oggi';if(t==tab)return;tab=t;document.querySelectorAll('[data-t]').forEach(e=>e.hidden=e.dataset.t!=t);document.querySelectorAll('#bar a').forEach(a=>a.dataset.n==t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('main').classList.toggle('solo',t!='oggi');scrollTo(0,0);mini()};
+let tab='';
+/* Mac a tutto schermo: la barra dei menu scende sopra la pagina, quindi il menu di Zecca parte più in basso */
+const fs=()=>document.body.classList.toggle('fs',matchMedia('(hover:hover) and (pointer:fine)').matches&&innerWidth>=screen.width-2&&outerHeight-innerHeight<10&&innerHeight>=screen.availHeight-60);fs();addEventListener('resize',fs);
+const mini=()=>$('mini').classList.toggle('on',tab!='oggi'||scrollY>190),go=()=>{const n=location.hash.slice(1),t=TB.some(x=>x[0]==n)?n:'oggi';if(t==tab)return;tab=t;document.querySelectorAll('[data-t]').forEach(e=>e.hidden=e.dataset.t!=t);document.querySelectorAll('#bar a').forEach(a=>a.dataset.n==t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.querySelector('main').classList.toggle('solo',t!='oggi');scrollTo(0,0);mini()};
 addEventListener('hashchange',go);addEventListener('scroll',mini,{passive:true});go();
 addEventListener('claude:export',e=>e.detail.setRows?.('#pg',A.map(a=>({Data:fd(a.d),Prezzo:E(a.p),Quote:Q(a.q),Speso:E(a.s)}))));
 const ids=['xa','xp','fm','fy','gt','gm','at','ad','as','ap','aq','pd','pp'],hot=window.claude?.hot;
