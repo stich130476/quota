@@ -277,7 +277,7 @@ body.fs #bar{top:35px}body.fs .hero{padding-top:35px}body.fs #mini{padding-top:2
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.15</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.15.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
 </main>
 
 <style>
@@ -760,8 +760,10 @@ async function openDb(){if(!GIT)return await window.claude?.use?.('db');
 tema();live();gio();setInterval(()=>{if(!document.hidden){live();gio()}},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){live();gio()}});
 $('bk').onclick=async()=>{try{await db?.sync?.()}catch{}let d;try{d=localStorage.getItem('quota-dati')}catch{}if(!d||d=='{}'){toast('Nessun dato da copiare su questo dispositivo');return}
  const f=new File([JSON.stringify({zecca:1,creata:new Date().toISOString(),...JSON.parse(d)},null,1)],'zecca-copia-'+iso(new Date())+'.json',{type:'application/json'});
- try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
- const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+ /* su iPhone e iPad il menu Condividi ("Salva in File"); sul computer un download normale */
+ const tel=/iPhone|iPad|Android/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)&&!matchMedia('(pointer:fine)').matches);
+ try{if(tel&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('⬇️ Copia scaricata nella cartella Download')};
 /* ripristino da una copia scaricata: sostituisce i dati, la versione di prima resta comunque nella cronologia di GitHub */
 $('rs').onclick=()=>{$('rf').value='';$('rf').click()};
 $('rf').onchange=async()=>{const fl=$('rf').files[0];if(!fl)return;let o;try{o=JSON.parse(await fl.text())}catch{}
