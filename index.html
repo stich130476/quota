@@ -277,7 +277,7 @@ body.fs #bar{top:35px}body.fs .hero{padding-top:35px}body.fs #mini{padding-top:2
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.15.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.15.2</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
 </main>
 
 <style>
@@ -307,8 +307,8 @@ const num=v=>{v=String(v).replace(/[€\s]/g,'');if(/^\d{1,3}(\.\d{3})+$/.test(v
 const big=x=>{const[a,b]=E(x).split(',');$('now').innerHTML=a+'<i>,'+b+'</i>'};
 const cl=x=>x>=0?'up':'dn';
 /* prezzo quasi in diretta da Onvista (Borsa LS Exchange, la stessa di Trade Republic); se non risponde restano i prezzi salvati */
-/* avviso: manca l'acquisto del mese (dal giorno dopo il 2, spostato a lunedì se cade nel weekend; il 2 stesso dalle 15) */
-function due(){const n=new Date(),p=new Date(n.getFullYear(),n.getMonth(),2),w=p.getDay();if(w==6)p.setDate(4);if(w==0)p.setDate(3);
+/* avviso: manca l'acquisto del mese (dal giorno in cui Trade Republic esegue il piano: il 2, o il primo giorno di Borsa aperta dopo; quel giorno dalle 15) */
+function due(){const n=new Date(),p=new Date(n.getFullYear(),n.getMonth(),2);while(p.getDay()==0||p.getDay()==6||festa(p))p.setDate(p.getDate()+1);
  const pi=iso(p),ok=A.some(a=>a.d>=pi&&a.d.slice(0,7)==pi.slice(0,7)),t=iso(n),late=t>pi||(t==pi&&n.getHours()>=15),m=n.toLocaleDateString('it-IT',{month:'long'});
  $('due').hidden=ok||!late;$('due').textContent=`Manca l'acquisto di ${m}: inseriscilo appena lo vedi su Trade Republic.`;$('bA').classList.toggle('pri',!ok&&late)}
 const IC={peak:'<path d="M4 18l6-8 4 4 6-8"/><path d="M15 6h5v5"/>',avg:'<path d="M4 12h16"/><path d="M7 8l-3 4 3 4M17 8l3 4-3 4"/>',last:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>',div:'<path d="M12 4v16M16 8c-1-2-7-2-8 1s7 3 7 6-6 3-8 1"/>',fee:'<circle cx="12" cy="12" r="8"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/>',tax:'<path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/>'};
