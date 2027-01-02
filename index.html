@@ -286,7 +286,7 @@ body.fs #bar{top:35px}body.fs .hero{padding-top:35px}body.fs #mini{padding-top:2
 </div>
 
 
-<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.16.1</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
+<footer><p>Stefano Fasolato 🖤💙</p><p class="mut">Versione <b class="vr">2.16.2</b> Le tasse sono una stima al 26% sul guadagno; il bollo dello 0,2% annuo è a parte.</p><div class="tm" role="group" aria-label="Aspetto"><button data-m="auto">Automatico</button><button data-m="light">Giorno</button><button data-m="dark">Notte</button></div><button id="ck" hidden style="margin-top:16px">📋 Copia le chiavi</button> <button id="cn" hidden style="margin-top:16px"></button><div class="bkp"><b>I tuoi dati</b><p class="mut">Una copia di acquisti, prezzi e avvisi da tenere su iCloud o sul Mac. Se servisse, la rimetti dentro con "Ripristina".</p><button id="bk">⬇️ Scarica una copia dei miei dati</button> <button id="rs" hidden>↩️ Ripristina da una copia</button><input type="file" id="rf" accept=".json,application/json" hidden></div></footer>
 </main>
 
 <style>
@@ -454,8 +454,8 @@ addEventListener('resize',()=>{clearTimeout(window.__mm);window.__mm=setTimeout(
 let AV=[],MMO=[];
 /* avvisi di prezzo */
 let VD='giu';
-function avv(){if(!T)return;const L=T.L,yl=Math.min(...pts.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),mx=Math.max(...pts.map(x=>x.p),...A.map(a=>a.p));
- const yh=Math.max(...pts.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),ch=VD=='su'?[['+3%',L.p*1.03],['+5%',L.p*1.05],['+10%',L.p*1.1],['Massimo dell\'anno',yh],['+20%',L.p*1.2]]:[['−3%',L.p*.97],['−5%',L.p*.95],['−10%',L.p*.9],['La tua media',T.avg],['Minimo dell\'anno',yl]];
+function avv(){if(!T)return;const L=T.L,own=A.length?pts.filter(x=>x.d>=A[0].d):pts,yl=Math.min(...own.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),mx=Math.max(...own.map(x=>x.p),...A.map(a=>a.p));
+ const yh=Math.max(...own.filter(x=>x.t>=L.t-365*D).map(x=>x.p)),ch=VD=='su'?[['+3%',L.p*1.03],['+5%',L.p*1.05],['+10%',L.p*1.1],['Massimo da quando investi',yh],['+20%',L.p*1.2]]:[['−3%',L.p*.97],['−5%',L.p*.95],['−10%',L.p*.9],['La tua media',T.avg],['Minimo da quando investi',yl]];
  $('vdir').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.d==VD);b.onclick=()=>{VD=b.dataset.d;$('vp').value='';avv()}});
  $('vlab').textContent=VD=='su'?'Avvisami sopra (€)':'Avvisami sotto (€)';$('vsw').hidden=VD=='su';$('vp').placeholder=VD=='su'?'es. '+Math.ceil(L.p*1.05):'es. '+Math.floor(L.p*.95);
  $('vtx').textContent=VD=='su'?'Scegli un prezzo più alto di oggi: quando una quota sale fin lì, ti arriva una notifica.':'Scegli il prezzo a cui ti piacerebbe comprare e quanto investiresti. Quando una quota scende fin lì, ti arriva una notifica.';
@@ -553,7 +553,7 @@ function calc(){
  pts=[...m].map(([d,p])=>({d,p,t:+dt(d)})).sort((a,b)=>a.t-b.t);
  pts.forEach(o=>{o.q=o.c=0;A.forEach(a=>{if(a.d<=o.d){o.q+=a.q;o.c+=a.s}})});
  const L=pts.at(-1),q=A.reduce((n,a)=>n+a.q,0),c=A.reduce((n,a)=>n+a.s,0),v=q*L.p,g=v-c,tx=Math.max(0,g)*TAX;
- return T={L,q,c,v,g,tx,avg:c/q,net:v-tx-FEE,max:pts.reduce((a,b)=>b.p>a.p?b:a)};
+ return T={L,q,c,v,g,tx,avg:c/q,net:v-tx-FEE,max:(A.length?pts.filter(x=>x.d>=A[0].d):pts).reduce((a,b)=>b.p>a.p?b:a,pts.at(-1))};
 }
 function draw(){
  if(!(okA&&okR))return;
@@ -579,8 +579,9 @@ function draw(){
  const nr=own.length>1?[mv.d==L.d&&['valore massimo',E(mv.q*mv.p),qa(mv)],mg.d==L.d&&['guadagno massimo',S(mg.q*mg.p-mg.c),qa(mg)],mp.d==L.d&&['prezzo massimo di una quota',E(mp.p),ha(mp)]].filter(Boolean):[],sd=L.d==iso(new Date())?'oggi':'il '+sh(L.d);
  document.querySelectorAll('.rcb').forEach(e=>{e.hidden=!nr.length;e.innerHTML=nr.length?`<b>${nr.length>1?nr.length+' nuovi record':'Nuovo record'} ${sd}</b><span>${nr.map(x=>x[0][0].toUpperCase()+x[0].slice(1)+': <strong>'+x[1]+'</strong>'+(x[2]||'')).join('<br>')}</span>`:''});
  $('kpi').innerHTML=[['Valore di oggi',E(v),''],['Guadagno',S(g),P(g/c)],['Netto in tasca',E(net),'']].map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b>${k[2]?`<i>${k[2]}</i>`:''}</div>`).join('');
- const yr=pts.filter(p=>p.t>=L.t-366*D),yl=yr.reduce((a,b)=>b.p<a.p?b:a),yh=yr.reduce((a,b)=>b.p>a.p?b:a),pc=x=>Math.max(0,Math.min(1,(x-yl.p)/(yh.p-yl.p||1)))*100,po=pc(L.p),pa=pc(avg),al=x=>`left:${x}%;transform:translateX(-${x}%)`;
- const yy=pts[0].t<L.t-360*D?'dell\'ultimo anno':'dei prezzi registrati',vk=L.p<avg||po<30?'lo':po>=75?'hi':'mid',VD={lo:['up','↓','Prezzo basso',L.p<avg?`Sotto la tua media del ${nf(1).format((1-L.p/avg)*100)}%: oggi una quota costa meno di quanto l'hai pagata in media.`:`Nella parte bassa ${yy}.`],mid:['acc','≈','Prezzo nella norma',`A metà strada tra il minimo e il massimo ${yy}.`],hi:['dn','↑','Prezzo alto',`Vicino al massimo ${yy}: oggi sei a ${P(L.p/avg-1)} sulla tua media.`]}[vk];
+ /* confronti solo con il periodo in cui hai investito: il resto della storia è solo informativo */
+ const yr=(A.length?pts.filter(p=>p.d>=A[0].d):pts.filter(p=>p.t>=L.t-366*D)),yl=yr.reduce((a,b)=>b.p<a.p?b:a),yh=yr.reduce((a,b)=>b.p>a.p?b:a),pc=x=>Math.max(0,Math.min(1,(x-yl.p)/(yh.p-yl.p||1)))*100,po=pc(L.p),pa=pc(avg),al=x=>`left:${x}%;transform:translateX(-${x}%)`;
+ const yy=A.length?'da quando investi':'dell\'ultimo anno',vk=L.p<avg||po<30?'lo':po>=75?'hi':'mid',VD={lo:['up','↓','Prezzo basso',L.p<avg?`Sotto la tua media del ${nf(1).format((1-L.p/avg)*100)}%: oggi una quota costa meno di quanto l'hai pagata in media.`:`Nella parte bassa ${yy}.`],mid:['acc','≈','Prezzo nella norma',`A metà strada tra il minimo e il massimo ${yy}.`],hi:['dn','↑','Prezzo alto',`Vicino al massimo ${yy}: oggi sei a ${P(L.p/avg-1)} sulla tua media.`]}[vk];
  $('th').innerHTML=`<div class="vd" style="--k:var(--${VD[0]})"><i aria-hidden="true">${VD[1]}</i><b>${VD[2]}</b><span class="vs">${VD[3]}</span></div><p class="vn">Con un versamento fisso ogni mese, quando il prezzo è basso compri più quote. Non è un consiglio di acquisto o vendita.</p><div class="tb"><b style="top:14px;font-size:20px;${al(po)}">oggi ${E(L.p)}</b><div class="tk"></div><i class="avg" style="left:${pa}%"></i><i class="pin" style="left:${po}%"></i><span class="mut" style="left:0;top:84px;line-height:1.25">minimo<br>${E(yl.p)}</span><span class="mut" style="top:84px;line-height:1.25;text-align:center;left:${Math.max(30,Math.min(70,pa))}%;transform:translateX(-50%);color:var(--ink);font-weight:600">la tua media<br>${E(avg)}</span><span class="mut" style="right:0;top:84px;line-height:1.25;text-align:right">massimo<br>${E(yh.p)}</span></div>`;
  const th=max.p*.95,la=A.at(-1);
  const sig=[L.p<=th&&`Il prezzo è almeno il 5% sotto il massimo (${E(max.p)})`,L.p<avg&&`Il prezzo è sotto la tua media (${E(avg)})`].filter(Boolean);
